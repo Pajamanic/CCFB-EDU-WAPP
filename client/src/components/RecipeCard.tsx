@@ -10,6 +10,10 @@ export interface Recipe {
   servings: number;
   tags: string[];
   isAntiInflammatory?: boolean;
+  mealType?: string;
+  budgetLevel?: string;
+  dietaryTags?: string[];
+  timeCategory?: string;
 }
 
 interface RecipeCardProps {
