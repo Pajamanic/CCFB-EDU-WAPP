@@ -414,11 +414,11 @@ export default function Learn() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="tel:6108735888"
+                href="tel:6108736000"
                 className="inline-flex items-center justify-center h-12 px-6 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity text-base"
                 data-testid="link-call-ccfb"
               >
-                Call (610) 873-5888
+                Call (610) 873-6000
               </a>
               <a
                 href="/resources"

@@ -131,8 +131,8 @@ export default function Home() {
           </p>
           <p>
             Questions? Call us at{" "}
-            <a href="tel:6108735888" className="text-primary hover:underline">
-              (610) 873-5888
+            <a href="tel:6108736000" className="text-primary hover:underline">
+              (610) 873-6000
             </a>
           </p>
         </div>
