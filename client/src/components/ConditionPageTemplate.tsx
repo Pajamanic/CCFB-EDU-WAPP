@@ -129,7 +129,7 @@ function FoodSortingGame({ data }: { data: ConditionData["sortingGame"] }) {
         setCurrentIndex(currentIndex + 1);
         setAnswered(null);
       }
-    }, 1000);
+    }, 1500);
   };
 
   const resetGame = () => {
@@ -206,17 +206,20 @@ function FoodSortingGame({ data }: { data: ConditionData["sortingGame"] }) {
           </Button>
         </div>
       ) : (
-        <div className={`text-center p-4 rounded-lg ${answered ? 'bg-green-100 dark:bg-green-900/30' : 'bg-red-100 dark:bg-red-900/30'}`}>
+        <div 
+          className={`text-center p-4 rounded-lg ${answered ? 'bg-green-100 dark:bg-green-900/30' : 'bg-red-100 dark:bg-red-900/30'}`}
+          data-testid="game-feedback"
+        >
           <div className="flex items-center justify-center gap-2 text-lg font-semibold">
             {answered ? (
               <>
                 <Check className="h-6 w-6 text-green-600" />
-                <span className="text-green-700 dark:text-green-400">Correct!</span>
+                <span className="text-green-700 dark:text-green-400" data-testid="feedback-correct">Correct!</span>
               </>
             ) : (
               <>
                 <X className="h-6 w-6 text-red-600" />
-                <span className="text-red-700 dark:text-red-400">
+                <span className="text-red-700 dark:text-red-400" data-testid="feedback-incorrect">
                   {currentFood.isGoodChoice ? "This is actually a better choice!" : "This one should be limited."}
                 </span>
               </>
