@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import FilterChips from "@/components/FilterChips";
 import ResourceCard from "@/components/ResourceCard";
+import ResourceMap from "@/components/ResourceMap";
 import type { Resource } from "@shared/schema";
 
 const resourceTypes = [
@@ -140,16 +141,13 @@ export default function Resources() {
           />
         </div>
 
+        {/* 
+          MAP VIEW / LIST VIEW TOGGLE
+          Both views use the same filtered resources data from React Query.
+          When filters or search change, both views update automatically.
+        */}
         {viewMode === "map" ? (
-          <div className="rounded-lg bg-accent h-64 md:h-96 flex items-center justify-center">
-            <div className="text-center text-muted-foreground">
-              <MapIcon className="h-12 w-12 mx-auto mb-3 opacity-50" />
-              <p className="text-lg font-medium">Map View Coming Soon</p>
-              <p className="text-sm">
-                Use the list view to find resources near you
-              </p>
-            </div>
-          </div>
+          <ResourceMap resources={resources || []} isLoading={isLoading} />
         ) : error ? (
           <div className="text-center py-12">
             <p className="text-destructive text-lg mb-2">
