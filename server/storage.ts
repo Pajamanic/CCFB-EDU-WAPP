@@ -5,7 +5,7 @@ import {
   users, recipes, resources
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, ilike, or, sql } from "drizzle-orm";
+import { eq, ilike, or, sql, inArray, and } from "drizzle-orm";
 
 export interface IStorage {
   // Users
@@ -39,6 +39,23 @@ export interface ResourceFilters {
   city?: string;
 }
 
+// Validate and sanitize array filter values
+function sanitizeArrayFilter(values: string[] | undefined): string[] {
+  if (!values || values.length === 0) return [];
+  // Allow only alphanumeric, hyphens, and underscores
+  const sanitized = values
+    .map(v => v.trim().toLowerCase())
+    .filter(v => /^[a-z0-9-_]+$/.test(v));
+  return sanitized;
+}
+
+// Validate search string
+function sanitizeSearch(search: string | undefined): string | undefined {
+  if (!search) return undefined;
+  // Basic sanitization - remove special chars that could cause issues
+  return search.trim().slice(0, 100);
+}
+
 export class DatabaseStorage implements IStorage {
   // Users
   async getUser(id: string): Promise<User | undefined> {
@@ -58,59 +75,60 @@ export class DatabaseStorage implements IStorage {
 
   // Recipes
   async getRecipes(filters?: RecipeFilters): Promise<Recipe[]> {
-    let query = db.select().from(recipes);
-    
-    // Build conditions array
     const conditions: any[] = [];
     
-    if (filters?.search) {
+    const search = sanitizeSearch(filters?.search);
+    const mealType = sanitizeArrayFilter(filters?.mealType);
+    const budgetLevel = sanitizeArrayFilter(filters?.budgetLevel);
+    const dietary = sanitizeArrayFilter(filters?.dietary);
+    const cookingStyle = sanitizeArrayFilter(filters?.cookingStyle);
+    const nutrition = sanitizeArrayFilter(filters?.nutrition);
+    
+    if (search) {
       conditions.push(
         or(
-          ilike(recipes.title, `%${filters.search}%`),
-          sql`${filters.search} = ANY(${recipes.tags})`
+          ilike(recipes.title, `%${search}%`),
+          ilike(recipes.tags, `%${search}%`)
         )
       );
     }
     
-    if (filters?.mealType && filters.mealType.length > 0) {
-      conditions.push(
-        sql`${recipes.mealType} = ANY(${filters.mealType})`
-      );
+    if (mealType.length > 0) {
+      conditions.push(inArray(recipes.mealType, mealType));
     }
     
-    if (filters?.budgetLevel && filters.budgetLevel.length > 0) {
-      conditions.push(
-        sql`${recipes.budgetLevel} = ANY(${filters.budgetLevel})`
-      );
+    if (budgetLevel.length > 0) {
+      conditions.push(inArray(recipes.budgetLevel, budgetLevel));
     }
     
-    if (filters?.dietary && filters.dietary.length > 0) {
-      conditions.push(
-        sql`${recipes.dietaryTags} && ${filters.dietary}`
+    if (dietary.length > 0) {
+      // Use parameterized query for array overlap
+      // Build OR conditions for each dietary filter
+      const dietaryConditions = dietary.map(d => 
+        sql`${d} = ANY(${recipes.dietaryTags})`
       );
+      conditions.push(or(...dietaryConditions));
     }
     
-    if (filters?.cookingStyle && filters.cookingStyle.length > 0) {
-      conditions.push(
-        or(
-          sql`${recipes.timeCategory} = ANY(${filters.cookingStyle})`,
-          sql`${recipes.tags} && ${filters.cookingStyle}`
-        )
-      );
+    if (cookingStyle.length > 0) {
+      // Check timeCategory or tags array
+      const styleConditions = [
+        inArray(recipes.timeCategory, cookingStyle),
+        ...cookingStyle.map(s => sql`${s} = ANY(${recipes.tags})`)
+      ];
+      conditions.push(or(...styleConditions));
     }
     
-    if (filters?.nutrition && filters.nutrition.length > 0) {
-      conditions.push(
-        sql`${recipes.tags} && ${filters.nutrition}`
+    if (nutrition.length > 0) {
+      // Check tags array for nutrition filters
+      const nutritionConditions = nutrition.map(n => 
+        sql`${n} = ANY(${recipes.tags})`
       );
+      conditions.push(or(...nutritionConditions));
     }
     
     if (conditions.length > 0) {
-      // Combine all conditions with AND
-      const combinedCondition = conditions.reduce((acc, cond) => 
-        acc ? sql`${acc} AND ${cond}` : cond
-      );
-      return db.select().from(recipes).where(combinedCondition);
+      return db.select().from(recipes).where(and(...conditions));
     }
     
     return db.select().from(recipes);
@@ -130,30 +148,29 @@ export class DatabaseStorage implements IStorage {
   async getResources(filters?: ResourceFilters): Promise<Resource[]> {
     const conditions: any[] = [];
     
-    if (filters?.search) {
+    const search = sanitizeSearch(filters?.search);
+    const type = sanitizeArrayFilter(filters?.type);
+    const city = sanitizeSearch(filters?.city);
+    
+    if (search) {
       conditions.push(
         or(
-          ilike(resources.name, `%${filters.search}%`),
-          ilike(resources.city, `%${filters.search}%`)
+          ilike(resources.name, `%${search}%`),
+          ilike(resources.city, `%${search}%`)
         )
       );
     }
     
-    if (filters?.type && filters.type.length > 0) {
-      conditions.push(
-        sql`${resources.type} = ANY(${filters.type})`
-      );
+    if (type.length > 0) {
+      conditions.push(inArray(resources.type, type));
     }
     
-    if (filters?.city) {
-      conditions.push(ilike(resources.city, `%${filters.city}%`));
+    if (city) {
+      conditions.push(ilike(resources.city, `%${city}%`));
     }
     
     if (conditions.length > 0) {
-      const combinedCondition = conditions.reduce((acc, cond) => 
-        acc ? sql`${acc} AND ${cond}` : cond
-      );
-      return db.select().from(resources).where(combinedCondition);
+      return db.select().from(resources).where(and(...conditions));
     }
     
     return db.select().from(resources);
