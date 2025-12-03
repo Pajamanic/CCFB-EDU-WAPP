@@ -31,12 +31,11 @@ export default function HeroSection({
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30" />
-      
       <div className="relative h-full max-w-7xl mx-auto px-4 md:px-6 flex flex-col justify-end pb-6 md:pb-8">
         <h1 className="text-2xl md:text-4xl font-bold text-white mb-2 leading-tight">
           Eat Well, Feel Better
         </h1>
-        <p className="text-white/90 text-base md:text-lg mb-4 max-w-xl leading-relaxed">
+        <p className="text-white/90 text-base md:text-lg max-w-xl leading-relaxed mt-[1px] mb-[1px]">
           Discover anti-inflammatory foods and recipes that are easy to make and good for your body.
         </p>
         
