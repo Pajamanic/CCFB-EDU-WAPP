@@ -73,7 +73,7 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="pb-20 md:pb-8">
+    <div className="pt-4 md:pt-6 pb-20 md:pb-8">
       <HeroSection
         onSearch={(query) => {
           console.log("Search:", query);
