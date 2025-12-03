@@ -35,7 +35,7 @@ function App() {
       <TooltipProvider>
         <div className="min-h-screen bg-background">
           <Header />
-          <main className="pt-16">
+          <main>
             <Router />
           </main>
           <BottomNav />
