@@ -70,6 +70,7 @@ export default function RecipeDetailPage() {
   const recipeDetailData = {
     id: recipe.id,
     title: recipe.title,
+    shortDescription: recipe.shortDescription || undefined,
     image: recipe.image || "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
     prepTime: recipe.prepTime,
     cookTime: recipe.cookTime || undefined,
@@ -79,6 +80,7 @@ export default function RecipeDetailPage() {
     instructions: recipe.instructions || [],
     equipment: recipe.equipment || [],
     benefits: recipe.benefits || undefined,
+    antiInflammatoryBenefits: recipe.antiInflammatoryBenefits || [],
     tips: recipe.tips || undefined,
   };
 
