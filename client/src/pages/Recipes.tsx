@@ -1,20 +1,26 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { Search } from "lucide-react";
+import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import RecipeCard, { Recipe } from "@/components/RecipeCard";
 import grainBowl from "@assets/generated_images/mediterranean_grain_bowl_dish.png";
 import soupImage from "@assets/generated_images/hearty_vegetable_soup_dish.png";
 import stirFryImage from "@assets/generated_images/colorful_vegetable_stir-fry.png";
 import oatsImage from "@assets/generated_images/overnight_oats_breakfast_jar.png";
-
-/* =============================================================================
-   FILTER GROUP DEFINITIONS
-   Each filter group contains related filter options.
-   Within a group: OR logic (match any selected value)
-   Across groups: AND logic (must match all active groups)
-   ============================================================================= */
 
 const filterGroups = {
   mealType: {
@@ -147,7 +153,6 @@ const allRecipes: Recipe[] = [
   },
 ];
 
-// Type for tracking selected filters per group
 type FilterSelections = {
   mealType: string[];
   budgetLevel: string[];
@@ -159,8 +164,8 @@ type FilterSelections = {
 export default function Recipes() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
   
-  // Track selected filters for each group separately
   const [selectedFilters, setSelectedFilters] = useState<FilterSelections>({
     mealType: [],
     budgetLevel: [],
@@ -169,7 +174,6 @@ export default function Recipes() {
     nutrition: [],
   });
 
-  // Handle toggling a filter within a specific group
   const handleFilterChange = (group: keyof FilterSelections, filter: string) => {
     setSelectedFilters((prev) => ({
       ...prev,
@@ -179,7 +183,6 @@ export default function Recipes() {
     }));
   };
 
-  // Clear all filters
   const handleClearAll = () => {
     setSelectedFilters({
       mealType: [],
@@ -190,21 +193,9 @@ export default function Recipes() {
     });
   };
 
-  // Check if any filters are active
-  const hasActiveFilters = Object.values(selectedFilters).some(
-    (group) => group.length > 0
-  );
+  const activeFilterCount = Object.values(selectedFilters).flat().length;
 
-  /* ===========================================================================
-     FILTERING LOGIC: AND across groups, OR within groups
-     
-     - Each filter group is evaluated independently
-     - Within a group: recipe matches if it has AT LEAST ONE of the selected values
-     - Across groups: recipe must match ALL active groups (AND logic)
-     - If a group has no selections, it doesn't restrict results
-     =========================================================================== */
   const filteredRecipes = allRecipes.filter((recipe) => {
-    // Search filter: matches title or any tag
     const matchesSearch =
       searchQuery === "" ||
       recipe.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -212,40 +203,29 @@ export default function Recipes() {
         tag.toLowerCase().includes(searchQuery.toLowerCase())
       );
 
-    // Meal Type group: OR within group (match any selected meal type)
-    // If no meal types selected, this group passes (doesn't restrict)
     const matchesMealType =
       selectedFilters.mealType.length === 0 ||
       selectedFilters.mealType.includes(recipe.mealType || "");
 
-    // Budget Level group: OR within group
-    // If no budget levels selected, this group passes
     const matchesBudget =
       selectedFilters.budgetLevel.length === 0 ||
       selectedFilters.budgetLevel.includes(recipe.budgetLevel || "");
 
-    // Dietary group: OR within group (match any selected dietary tag)
-    // Recipe matches if it has at least one of the selected dietary options
     const matchesDietary =
       selectedFilters.dietary.length === 0 ||
       selectedFilters.dietary.some((tag) =>
         (recipe.dietaryTags || []).includes(tag)
       );
 
-    // Cooking Style group: OR within group
-    // Check both timeCategory and tags for cooking style matches
     const matchesCookingStyle =
       selectedFilters.cookingStyle.length === 0 ||
       selectedFilters.cookingStyle.includes(recipe.timeCategory || "") ||
       selectedFilters.cookingStyle.some((style) => recipe.tags.includes(style));
 
-    // Nutrition group: OR within group
-    // Check tags for nutrition-related filters
     const matchesNutrition =
       selectedFilters.nutrition.length === 0 ||
       selectedFilters.nutrition.some((tag) => recipe.tags.includes(tag));
 
-    // AND across all groups: recipe must pass ALL group filters
     return (
       matchesSearch &&
       matchesMealType &&
@@ -256,6 +236,68 @@ export default function Recipes() {
     );
   });
 
+  const FilterContent = () => (
+    <div className="space-y-6">
+      {activeFilterCount > 0 && (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={handleClearAll}
+          className="w-full justify-start text-muted-foreground"
+          data-testid="button-clear-all-filters"
+        >
+          <X className="h-4 w-4 mr-2" />
+          Clear all filters ({activeFilterCount})
+        </Button>
+      )}
+
+      {(Object.keys(filterGroups) as Array<keyof typeof filterGroups>).map(
+        (groupKey) => {
+          const group = filterGroups[groupKey];
+          const selectedCount = selectedFilters[groupKey].length;
+          
+          return (
+            <Collapsible key={groupKey} defaultOpen>
+              <CollapsibleTrigger className="flex items-center justify-between w-full py-2 text-sm font-medium text-foreground">
+                <span>
+                  {group.label}
+                  {selectedCount > 0 && (
+                    <Badge variant="secondary" className="ml-2 text-xs">
+                      {selectedCount}
+                    </Badge>
+                  )}
+                </span>
+                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-2">
+                <div className="flex flex-wrap gap-2">
+                  {group.options.map((option) => {
+                    const isSelected = selectedFilters[groupKey].includes(option);
+                    return (
+                      <Badge
+                        key={option}
+                        variant={isSelected ? "default" : "outline"}
+                        className={`cursor-pointer h-8 px-3 text-sm ${
+                          isSelected
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-background hover:bg-accent"
+                        }`}
+                        onClick={() => handleFilterChange(groupKey, option)}
+                        data-testid={`filter-${groupKey}-${option.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
+                        {option}
+                      </Badge>
+                    );
+                  })}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+          );
+        }
+      )}
+    </div>
+  );
+
   return (
     <div className="pb-20 md:pb-8">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-6">
@@ -263,9 +305,8 @@ export default function Recipes() {
           Healthy Recipes
         </h1>
 
-        {/* Search Input */}
-        <div className="mb-4">
-          <div className="relative">
+        <div className="flex gap-2 mb-4">
+          <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               type="search"
@@ -276,62 +317,61 @@ export default function Recipes() {
               data-testid="input-recipe-search"
             />
           </div>
+          
+          <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
+            <SheetTrigger asChild>
+              <Button 
+                variant="outline" 
+                className="h-12 px-4 shrink-0"
+                data-testid="button-open-filters"
+              >
+                <SlidersHorizontal className="h-5 w-5 mr-2" />
+                Filters
+                {activeFilterCount > 0 && (
+                  <Badge className="ml-2 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                    {activeFilterCount}
+                  </Badge>
+                )}
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-80 sm:w-96">
+              <SheetHeader>
+                <SheetTitle>Filter Recipes</SheetTitle>
+              </SheetHeader>
+              <div className="mt-6 overflow-y-auto max-h-[calc(100vh-120px)]">
+                <FilterContent />
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
 
-        {/* Filter Groups */}
-        <div className="mb-6 space-y-4">
-          {/* Clear all button */}
-          {hasActiveFilters && (
-            <button
-              onClick={handleClearAll}
-              className="text-sm text-muted-foreground hover:text-foreground"
-              data-testid="button-clear-all-filters"
-            >
-              Clear all filters
-            </button>
-          )}
+        {activeFilterCount > 0 && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {Object.entries(selectedFilters).map(([group, filters]) =>
+              filters.map((filter) => (
+                <Badge
+                  key={`${group}-${filter}`}
+                  variant="secondary"
+                  className="h-7 pl-3 pr-1 gap-1"
+                >
+                  {filter}
+                  <button
+                    onClick={() => handleFilterChange(group as keyof FilterSelections, filter)}
+                    className="ml-1 p-1 hover:bg-background/50 rounded"
+                    data-testid={`remove-filter-${filter.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </Badge>
+              ))
+            )}
+          </div>
+        )}
 
-          {/* Render each filter group */}
-          {(Object.keys(filterGroups) as Array<keyof typeof filterGroups>).map(
-            (groupKey) => {
-              const group = filterGroups[groupKey];
-              return (
-                <div key={groupKey}>
-                  <p className="text-sm font-medium text-muted-foreground mb-2">
-                    {group.label}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {group.options.map((option) => {
-                      const isSelected = selectedFilters[groupKey].includes(option);
-                      return (
-                        <Badge
-                          key={option}
-                          variant={isSelected ? "default" : "outline"}
-                          className={`cursor-pointer h-9 px-4 text-sm ${
-                            isSelected
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-background hover:bg-accent"
-                          }`}
-                          onClick={() => handleFilterChange(groupKey, option)}
-                          data-testid={`filter-${groupKey}-${option.toLowerCase().replace(/\s+/g, "-")}`}
-                        >
-                          {option}
-                        </Badge>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            }
-          )}
-        </div>
-
-        {/* Results count */}
         <p className="text-sm text-muted-foreground mb-4">
           Showing {filteredRecipes.length} recipe{filteredRecipes.length !== 1 ? "s" : ""}
         </p>
 
-        {/* Recipe Grid */}
         {filteredRecipes.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground text-lg mb-2">
