@@ -24,6 +24,8 @@ Preferred communication style: Simple, everyday language.
 - Recipe Detail (`/recipes/:id`) - Individual recipe view with ingredients, instructions, and nutrition benefits
 - Resources (`/resources`) - Local food assistance locations with filtering and search
 - Learn (`/learn`) - Educational content about anti-inflammatory eating
+- Conditions Hub (`/conditions`) - Card-based landing page for health condition guides
+- Condition Pages (`/conditions/:slug`) - Individual condition guides with educational content, food guidance, and interactive learning elements
 
 **UI Component System**: shadcn/ui components with Radix UI primitives, customized for the "New York" style variant. Design follows Material Design 3 principles adapted for community health accessibility.
 
@@ -94,6 +96,7 @@ recipes {
   dietaryTags: text[] (vegetarian/vegan/gluten-free)
   timeCategory: text
   isAntiInflammatory: boolean
+  conditions: text[] (health conditions: diabetes, high-blood-pressure)
   ingredients: text[] (ordered list)
   instructions: text[] (ordered steps)
   equipment: text[]
