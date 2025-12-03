@@ -34,6 +34,7 @@ export async function registerRoutes(
         dietary: req.query.dietary ? (req.query.dietary as string).split(",") : undefined,
         cookingStyle: req.query.cookingStyle ? (req.query.cookingStyle as string).split(",") : undefined,
         nutrition: req.query.nutrition ? (req.query.nutrition as string).split(",") : undefined,
+        condition: req.query.condition ? (req.query.condition as string).split(",") : undefined,
       };
       
       const recipes = await storage.getRecipes(filters);
@@ -147,6 +148,7 @@ export async function registerRoutes(
           dietaryTags: recipe.dietaryTags,
           timeCategory: recipe.timeCategory,
           isAntiInflammatory: true,
+          conditions: recipe.conditions,
           ingredients: recipe.ingredients.map(formatIngredient),
           instructions: recipe.steps,
           equipment: recipe.equipment,

@@ -89,6 +89,7 @@ export interface RecipeData {
   timeCategory: "quick" | "medium" | "batch-cooking" | "no-cook";
   dietaryTags: string[];
   tags: string[];
+  conditions: string[];  // Health conditions this recipe is good for: "diabetes", "high-blood-pressure", etc.
   ingredients: Ingredient[];
   steps: string[];
   equipment: string[];
@@ -120,6 +121,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "quick",
     dietaryTags: ["vegetarian", "vegan", "gluten-free"],
     tags: ["vegetables", "quick", "colorful", "heart-healthy"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Low-carb vegetables, low sodium
     ingredients: [
       { name: "broccoli florets", amount: "2", unit: "cups", notes: "fresh or frozen" },
       { name: "red bell pepper", amount: "1", unit: "medium", notes: "sliced" },
@@ -167,6 +169,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "quick",
     dietaryTags: ["vegetarian", "gluten-free"],
     tags: ["breakfast", "berries", "heart-healthy", "fiber"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Fiber-rich, potassium from berries
     ingredients: [
       { name: "old-fashioned oats", amount: "1", unit: "cup" },
       { name: "water or milk", amount: "2", unit: "cups" },
@@ -211,6 +214,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "quick",
     dietaryTags: ["gluten-free"],
     tags: ["fish", "omega-3", "protein", "heart-healthy"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Omega-3s, lean protein, low carb
     ingredients: [
       { name: "salmon fillets", amount: "2", unit: "pieces", notes: "about 6 oz each" },
       { name: "mixed leafy greens", amount: "4", unit: "cups" },
@@ -256,6 +260,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "batch-cooking",
     dietaryTags: ["vegetarian", "vegan", "gluten-free"],
     tags: ["soup", "legumes", "batch-cooking", "fiber"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Fiber-rich legumes, low sodium if using low-sodium broth
     ingredients: [
       { name: "chickpeas", amount: "2", unit: "cans", notes: "drained and rinsed" },
       { name: "diced tomatoes", amount: "1", unit: "can" },
@@ -304,6 +309,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "no-cook",
     dietaryTags: ["vegetarian", "gluten-free"],
     tags: ["snack", "no-cook", "portable", "fiber"],
+    conditions: ["high-blood-pressure"],  // Potassium from banana, healthy fats
     ingredients: [
       { name: "ripe banana", amount: "1", unit: "large", notes: "mashed" },
       { name: "old-fashioned oats", amount: "1", unit: "cup" },
@@ -349,6 +355,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "batch-cooking",
     dietaryTags: ["vegetarian", "gluten-free"],
     tags: ["grain-bowl", "mediterranean", "protein", "heart-healthy"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Whole grains, vegetables, healthy fats
     ingredients: [
       { name: "quinoa", amount: "1", unit: "cup", notes: "rinsed" },
       { name: "water", amount: "2", unit: "cups" },
@@ -397,6 +404,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "medium",
     dietaryTags: ["vegetarian", "vegan"],
     tags: ["tacos", "legumes", "fiber", "colorful"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Fiber from beans, potassium from sweet potatoes
     ingredients: [
       { name: "sweet potatoes", amount: "2", unit: "medium", notes: "cubed" },
       { name: "black beans", amount: "1", unit: "can", notes: "drained and rinsed" },
@@ -445,6 +453,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "no-cook",
     dietaryTags: ["vegetarian", "vegan", "gluten-free"],
     tags: ["smoothie", "breakfast", "greens", "quick"],
+    conditions: ["diabetes", "high-blood-pressure"],  // Leafy greens, berries, no added sugar
     ingredients: [
       { name: "spinach", amount: "1", unit: "cup" },
       { name: "frozen banana", amount: "1", unit: "medium" },

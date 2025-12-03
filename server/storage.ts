@@ -31,6 +31,7 @@ export interface RecipeFilters {
   dietary?: string[];
   cookingStyle?: string[];
   nutrition?: string[];
+  condition?: string[];  // Filter by health conditions (e.g., "diabetes", "high-blood-pressure")
 }
 
 export interface ResourceFilters {
@@ -83,6 +84,7 @@ export class DatabaseStorage implements IStorage {
     const dietary = sanitizeArrayFilter(filters?.dietary);
     const cookingStyle = sanitizeArrayFilter(filters?.cookingStyle);
     const nutrition = sanitizeArrayFilter(filters?.nutrition);
+    const condition = sanitizeArrayFilter(filters?.condition);
     
     if (search) {
       conditions.push(
@@ -125,6 +127,14 @@ export class DatabaseStorage implements IStorage {
         sql`${n} = ANY(${recipes.tags})`
       );
       conditions.push(or(...nutritionConditions));
+    }
+    
+    if (condition.length > 0) {
+      // Filter by health conditions (e.g., diabetes, high-blood-pressure)
+      const conditionConditions = condition.map(c => 
+        sql`${c} = ANY(${recipes.conditions})`
+      );
+      conditions.push(or(...conditionConditions));
     }
     
     if (conditions.length > 0) {

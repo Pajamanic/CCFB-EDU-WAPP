@@ -73,6 +73,9 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
             <Link href="/resources">
               <Button variant="ghost" data-testid="nav-resources-desktop">Resources</Button>
             </Link>
+            <Link href="/conditions">
+              <Button variant="ghost" data-testid="nav-conditions-desktop">Conditions</Button>
+            </Link>
             <Link href="/learn">
               <Button variant="ghost" data-testid="nav-learn-desktop">Learn</Button>
             </Link>

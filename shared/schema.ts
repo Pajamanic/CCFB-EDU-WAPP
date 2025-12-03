@@ -33,6 +33,7 @@ export const recipes = pgTable("recipes", {
   dietaryTags: text("dietary_tags").array().default(sql`'{}'::text[]`),
   timeCategory: text("time_category"),
   isAntiInflammatory: boolean("is_anti_inflammatory").default(true),
+  conditions: text("conditions").array().default(sql`'{}'::text[]`), // e.g., ["diabetes", "high-blood-pressure"]
   ingredients: text("ingredients").array().notNull().default(sql`'{}'::text[]`),
   instructions: text("instructions").array().notNull().default(sql`'{}'::text[]`),
   equipment: text("equipment").array().default(sql`'{}'::text[]`),
