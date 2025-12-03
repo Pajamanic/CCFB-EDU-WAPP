@@ -22,6 +22,7 @@ export type User = typeof users.$inferSelect;
 export const recipes = pgTable("recipes", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
+  shortDescription: text("short_description"),
   image: text("image"),
   prepTime: text("prep_time").notNull(),
   cookTime: text("cook_time"),
@@ -36,6 +37,7 @@ export const recipes = pgTable("recipes", {
   instructions: text("instructions").array().notNull().default(sql`'{}'::text[]`),
   equipment: text("equipment").array().default(sql`'{}'::text[]`),
   benefits: text("benefits"),
+  antiInflammatoryBenefits: text("anti_inflammatory_benefits").array().default(sql`'{}'::text[]`),
   tips: text("tips"),
 });
 
