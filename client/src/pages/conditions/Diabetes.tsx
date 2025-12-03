@@ -113,14 +113,14 @@ const diabetesData: ConditionData = {
     foods: [
       /* [PLACEHOLDER - DIETITIAN REVIEW] All sorting items below */
       { name: "Broccoli", isGoodChoice: true },
-      { name: "White Bread", isGoodChoice: false },
       { name: "Grilled Chicken", isGoodChoice: true },
       { name: "Soda", isGoodChoice: false },
       { name: "Brown Rice", isGoodChoice: true },
       { name: "Candy Bar", isGoodChoice: false },
-      { name: "Salmon", isGoodChoice: true },
       { name: "French Fries", isGoodChoice: false },
+      { name: "Salmon", isGoodChoice: true },
       { name: "Spinach Salad", isGoodChoice: true },
+      { name: "White Bread", isGoodChoice: false },
       { name: "Fruit Juice", isGoodChoice: false },
     ],
   },

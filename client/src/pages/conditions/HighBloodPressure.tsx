@@ -122,16 +122,16 @@ const highBloodPressureData: ConditionData = {
     instructions: "Can you tell which foods are better choices for blood pressure? Tap to sort each food.",
     foods: [
       /* [PLACEHOLDER - DIETITIAN REVIEW] All sorting items below */
-      { name: "Fresh Spinach", isGoodChoice: true },
       { name: "Bacon", isGoodChoice: false },
+      { name: "Fresh Spinach", isGoodChoice: true },
       { name: "Banana", isGoodChoice: true },
-      { name: "Potato Chips", isGoodChoice: false },
       { name: "Grilled Salmon", isGoodChoice: true },
+      { name: "Potato Chips", isGoodChoice: false },
       { name: "Canned Soup", isGoodChoice: false },
       { name: "Blueberries", isGoodChoice: true },
       { name: "Hot Dogs", isGoodChoice: false },
-      { name: "Baked Potato", isGoodChoice: true },
       { name: "Deli Ham", isGoodChoice: false },
+      { name: "Baked Potato", isGoodChoice: true },
     ],
   },
 
