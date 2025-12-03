@@ -151,19 +151,32 @@ export default function Conditions() {
 
         <Card className="mt-10 p-5 md:p-6 bg-primary/5 border-primary/20">
           <h2 className="font-semibold text-xl text-foreground mb-2">
-            Need Personalized Guidance?
+            Looking for More Help?
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
-            Chester County Food Bank offers free nutrition counseling and cooking classes. 
-            Our team can help you create a plan that works for your health needs.
+            Chester County Food Bank can help connect you with nutrition resources. 
+            For personalized nutrition advice, we recommend speaking with a licensed 
+            Registered Dietitian (RD). You can also find trusted information through the 
+            Academy of Nutrition and Dietetics and other reliable health resources.
           </p>
-          <a
-            href="tel:6108736000"
-            className="inline-flex items-center justify-center h-11 px-5 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 transition-opacity"
-            data-testid="link-call-ccfb"
-          >
-            Call (610) 873-6000
-          </a>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href="tel:6108736000"
+              className="inline-flex items-center justify-center h-11 px-5 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 transition-opacity"
+              data-testid="link-call-ccfb"
+            >
+              Call CCFB: (610) 873-6000
+            </a>
+            <a
+              href="https://www.eatright.org/find-a-nutrition-expert"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center h-11 px-5 border border-primary text-primary font-medium rounded-lg hover:bg-primary/5 transition-colors"
+              data-testid="link-find-rd"
+            >
+              Find a Dietitian
+            </a>
+          </div>
         </Card>
 
       </div>
