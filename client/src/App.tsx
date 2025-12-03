@@ -9,6 +9,7 @@ import Home from "@/pages/Home";
 import Recipes from "@/pages/Recipes";
 import RecipeDetailPage from "@/pages/RecipeDetailPage";
 import Learn from "@/pages/Learn";
+import Conditions from "@/pages/Conditions";
 import Diabetes from "@/pages/conditions/Diabetes";
 import HighBloodPressure from "@/pages/conditions/HighBloodPressure";
 import NotFound from "@/pages/not-found";
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/recipes" component={Recipes} />
       <Route path="/recipes/:id" component={RecipeDetailPage} />
       <Route path="/learn" component={Learn} />
+      <Route path="/conditions" component={Conditions} />
       <Route path="/conditions/diabetes" component={Diabetes} />
       <Route path="/conditions/high-blood-pressure" component={HighBloodPressure} />
       <Route component={NotFound} />
