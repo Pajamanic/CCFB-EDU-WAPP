@@ -2,6 +2,20 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertRecipeSchema, insertResourceSchema } from "@shared/schema";
+import { recipesData, type Ingredient } from "@shared/recipesData";
+
+/* -----------------------------------------------------------------------------
+   HELPER: Format structured ingredient to display string
+   Converts { name: "broccoli", amount: "2", unit: "cups", notes: "fresh" }
+   to "2 cups broccoli, fresh"
+   ----------------------------------------------------------------------------- */
+function formatIngredient(ingredient: Ingredient): string {
+  let result = `${ingredient.amount} ${ingredient.unit} ${ingredient.name}`;
+  if (ingredient.notes) {
+    result += `, ${ingredient.notes}`;
+  }
+  return result;
+}
 
 export async function registerRoutes(
   httpServer: Server,
@@ -102,296 +116,45 @@ export async function registerRoutes(
   });
   
   // ============= SEED DATA ENDPOINT =============
+  // 
+  // This endpoint seeds the database with recipes from shared/recipesData.ts
+  // Non-developers can edit that file to add or update recipes.
+  // After editing, run this seed endpoint to update the database.
+  //
   
   app.post("/api/seed", async (req, res) => {
     try {
-      // Seed recipes
-      const sampleRecipes = [
-        {
-          title: "Rainbow Veggie Stir-Fry",
-          image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
-          prepTime: "15 min",
-          cookTime: "10 min",
-          servings: 4,
-          tags: ["vegetables", "quick", "colorful", "heart-healthy"],
-          mealType: "dinner",
-          budgetLevel: "budget-friendly",
-          dietaryTags: ["vegetarian", "vegan", "gluten-free"],
-          timeCategory: "quick",
+      /* -----------------------------------------------------------------------
+         SEED RECIPES FROM DATA FILE
+         
+         The recipe data is imported from shared/recipesData.ts
+         Each recipe is transformed to match the database schema:
+         - Structured ingredients are formatted to readable strings
+         - Steps become instructions
+         - antiInflammatoryBenefits is stored as array
+         ----------------------------------------------------------------------- */
+      for (const recipe of recipesData) {
+        const dbRecipe = {
+          title: recipe.title,
+          shortDescription: recipe.shortDescription,
+          image: recipe.image,
+          prepTime: recipe.prepTime,
+          cookTime: recipe.cookTime,
+          servings: recipe.servings,
+          tags: recipe.tags,
+          mealType: recipe.mealType,
+          budgetLevel: recipe.budgetLevel,
+          dietaryTags: recipe.dietaryTags,
+          timeCategory: recipe.timeCategory,
           isAntiInflammatory: true,
-          ingredients: [
-            "2 cups broccoli florets",
-            "1 red bell pepper, sliced",
-            "1 yellow bell pepper, sliced",
-            "2 carrots, sliced thin",
-            "1 cup snap peas",
-            "3 cloves garlic, minced",
-            "2 tbsp olive oil",
-            "2 tbsp low-sodium soy sauce",
-            "1 tbsp fresh ginger, grated"
-          ],
-          instructions: [
-            "Cut all vegetables into bite-sized pieces.",
-            "Heat olive oil in a large pan over medium-high heat.",
-            "Add garlic and ginger, cook 30 seconds until fragrant.",
-            "Add carrots and broccoli, stir-fry 3 minutes.",
-            "Add peppers and snap peas, cook 3 more minutes.",
-            "Add soy sauce and toss everything together.",
-            "Serve over brown rice or quinoa."
-          ],
-          equipment: ["Large pan or wok", "Cutting board", "Knife"],
-          benefits: "Packed with vitamins A, C, and fiber. The colorful vegetables contain antioxidants that help reduce inflammation.",
-          tips: "Prep all vegetables before you start cooking - stir-frying goes fast!"
-        },
-        {
-          title: "Creamy Oatmeal with Berries",
-          image: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=400",
-          prepTime: "5 min",
-          cookTime: "10 min",
-          servings: 2,
-          tags: ["breakfast", "berries", "heart-healthy", "fiber"],
-          mealType: "breakfast",
-          budgetLevel: "budget-friendly",
-          dietaryTags: ["vegetarian", "gluten-free"],
-          timeCategory: "quick",
-          isAntiInflammatory: true,
-          ingredients: [
-            "1 cup old-fashioned oats",
-            "2 cups water or milk",
-            "1 cup mixed berries (fresh or frozen)",
-            "1 tbsp honey or maple syrup",
-            "1/4 tsp cinnamon",
-            "Pinch of salt",
-            "2 tbsp chopped walnuts (optional)"
-          ],
-          instructions: [
-            "Bring water or milk to a boil in a pot.",
-            "Add oats, reduce heat to medium-low.",
-            "Cook 5-7 minutes, stirring occasionally.",
-            "Add cinnamon and a pinch of salt.",
-            "Top with berries, honey, and walnuts.",
-            "Serve warm."
-          ],
-          equipment: ["Medium pot", "Measuring cups", "Spoon"],
-          benefits: "Oats provide heart-healthy fiber. Berries are rich in antioxidants that fight inflammation.",
-          tips: "Make extra oatmeal and refrigerate for quick breakfasts all week."
-        },
-        {
-          title: "Simple Salmon and Greens",
-          image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
-          prepTime: "10 min",
-          cookTime: "15 min",
-          servings: 2,
-          tags: ["fish", "omega-3", "protein", "heart-healthy"],
-          mealType: "dinner",
-          budgetLevel: "moderate",
-          dietaryTags: ["gluten-free"],
-          timeCategory: "quick",
-          isAntiInflammatory: true,
-          ingredients: [
-            "2 salmon fillets (about 6 oz each)",
-            "4 cups mixed leafy greens",
-            "1 lemon, juiced",
-            "2 tbsp olive oil",
-            "2 cloves garlic, minced",
-            "Salt and pepper to taste",
-            "Fresh dill or parsley"
-          ],
-          instructions: [
-            "Pat salmon dry and season with salt and pepper.",
-            "Heat 1 tbsp olive oil in a pan over medium-high heat.",
-            "Place salmon skin-side up, cook 4 minutes.",
-            "Flip and cook 3-4 more minutes until done.",
-            "In another pan, sauté garlic in remaining oil.",
-            "Add greens and cook until just wilted.",
-            "Serve salmon over greens with lemon juice."
-          ],
-          equipment: ["Two pans", "Spatula", "Cutting board"],
-          benefits: "Salmon is rich in omega-3 fatty acids, one of the best anti-inflammatory foods. Leafy greens add vitamins and minerals.",
-          tips: "Look for sales on frozen salmon - it's just as nutritious and more budget-friendly."
-        },
-        {
-          title: "Chickpea and Vegetable Soup",
-          image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400",
-          prepTime: "10 min",
-          cookTime: "25 min",
-          servings: 6,
-          tags: ["soup", "legumes", "batch-cooking", "fiber"],
-          mealType: "lunch",
-          budgetLevel: "budget-friendly",
-          dietaryTags: ["vegetarian", "vegan", "gluten-free"],
-          timeCategory: "batch-cooking",
-          isAntiInflammatory: true,
-          ingredients: [
-            "2 cans chickpeas, drained and rinsed",
-            "1 can diced tomatoes",
-            "4 cups vegetable broth",
-            "2 carrots, diced",
-            "2 celery stalks, diced",
-            "1 onion, diced",
-            "3 cloves garlic, minced",
-            "1 tsp cumin",
-            "1 tsp turmeric",
-            "2 cups spinach"
-          ],
-          instructions: [
-            "Heat olive oil in a large pot over medium heat.",
-            "Add onion, carrots, and celery. Cook 5 minutes.",
-            "Add garlic, cumin, and turmeric. Cook 1 minute.",
-            "Add chickpeas, tomatoes, and broth.",
-            "Bring to a boil, then reduce heat and simmer 20 minutes.",
-            "Stir in spinach until wilted.",
-            "Season with salt and pepper to taste."
-          ],
-          equipment: ["Large pot", "Cutting board", "Knife", "Can opener"],
-          benefits: "Chickpeas are high in fiber and protein. Turmeric is a powerful anti-inflammatory spice.",
-          tips: "This soup freezes well - make a big batch for easy meals later!"
-        },
-        {
-          title: "Banana Nut Energy Bites",
-          image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400",
-          prepTime: "15 min",
-          cookTime: "0 min",
-          servings: 12,
-          tags: ["snack", "no-cook", "portable", "fiber"],
-          mealType: "snack",
-          budgetLevel: "budget-friendly",
-          dietaryTags: ["vegetarian", "gluten-free"],
-          timeCategory: "no-cook",
-          isAntiInflammatory: true,
-          ingredients: [
-            "1 ripe banana, mashed",
-            "1 cup old-fashioned oats",
-            "1/4 cup peanut butter or almond butter",
-            "2 tbsp honey",
-            "1/4 cup chopped walnuts",
-            "1 tsp cinnamon",
-            "2 tbsp ground flaxseed (optional)"
-          ],
-          instructions: [
-            "Mash banana in a large bowl.",
-            "Add oats, nut butter, honey, and cinnamon.",
-            "Mix in walnuts and flaxseed.",
-            "Stir until well combined.",
-            "Roll into 12 small balls.",
-            "Refrigerate for 30 minutes to firm up.",
-            "Store in fridge for up to 1 week."
-          ],
-          equipment: ["Large bowl", "Fork or potato masher", "Measuring cups"],
-          benefits: "Walnuts provide omega-3s and healthy fats. Oats give sustained energy without sugar spikes.",
-          tips: "Great for kids! Let them help roll the balls."
-        },
-        {
-          title: "Mediterranean Quinoa Bowl",
-          image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400",
-          prepTime: "15 min",
-          cookTime: "20 min",
-          servings: 4,
-          tags: ["grain-bowl", "mediterranean", "protein", "heart-healthy"],
-          mealType: "lunch",
-          budgetLevel: "moderate",
-          dietaryTags: ["vegetarian", "gluten-free"],
-          timeCategory: "batch-cooking",
-          isAntiInflammatory: true,
-          ingredients: [
-            "1 cup quinoa, rinsed",
-            "2 cups water",
-            "1 cucumber, diced",
-            "1 cup cherry tomatoes, halved",
-            "1/2 red onion, diced",
-            "1/2 cup kalamata olives",
-            "1/4 cup feta cheese, crumbled",
-            "3 tbsp olive oil",
-            "2 tbsp lemon juice",
-            "1 tsp dried oregano"
-          ],
-          instructions: [
-            "Cook quinoa: bring water to boil, add quinoa, reduce heat, cover and simmer 15 minutes.",
-            "Fluff quinoa with fork and let cool slightly.",
-            "Chop all vegetables.",
-            "Whisk together olive oil, lemon juice, and oregano for dressing.",
-            "Combine quinoa with vegetables.",
-            "Drizzle with dressing and top with feta and olives.",
-            "Serve at room temperature or cold."
-          ],
-          equipment: ["Medium pot with lid", "Cutting board", "Knife", "Small bowl for dressing"],
-          benefits: "Quinoa is a complete protein with all essential amino acids. Olive oil provides healthy anti-inflammatory fats.",
-          tips: "Prep on Sunday for easy lunches all week."
-        },
-        {
-          title: "Sweet Potato and Black Bean Tacos",
-          image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400",
-          prepTime: "15 min",
-          cookTime: "25 min",
-          servings: 4,
-          tags: ["tacos", "legumes", "fiber", "colorful"],
-          mealType: "dinner",
-          budgetLevel: "budget-friendly",
-          dietaryTags: ["vegetarian", "vegan"],
-          timeCategory: "medium",
-          isAntiInflammatory: true,
-          ingredients: [
-            "2 medium sweet potatoes, cubed",
-            "1 can black beans, drained and rinsed",
-            "1 tsp cumin",
-            "1 tsp chili powder",
-            "2 tbsp olive oil",
-            "8 corn tortillas",
-            "1 avocado, sliced",
-            "Fresh cilantro",
-            "Lime wedges",
-            "1/4 cup salsa"
-          ],
-          instructions: [
-            "Preheat oven to 400°F.",
-            "Toss sweet potato cubes with olive oil, cumin, and chili powder.",
-            "Spread on baking sheet and roast 20-25 minutes until tender.",
-            "Warm black beans in a small pot.",
-            "Heat tortillas in a dry pan.",
-            "Fill tortillas with sweet potatoes and beans.",
-            "Top with avocado, cilantro, and a squeeze of lime."
-          ],
-          equipment: ["Baking sheet", "Small pot", "Pan for tortillas"],
-          benefits: "Sweet potatoes are rich in beta-carotene and fiber. Black beans add protein and more fiber.",
-          tips: "Double the sweet potatoes - they're great in salads and bowls too!"
-        },
-        {
-          title: "Green Smoothie Bowl",
-          image: "https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?w=400",
-          prepTime: "5 min",
-          cookTime: "0 min",
-          servings: 1,
-          tags: ["smoothie", "breakfast", "greens", "quick"],
-          mealType: "breakfast",
-          budgetLevel: "budget-friendly",
-          dietaryTags: ["vegetarian", "vegan", "gluten-free"],
-          timeCategory: "no-cook",
-          isAntiInflammatory: true,
-          ingredients: [
-            "1 cup spinach",
-            "1 frozen banana",
-            "1/2 cup frozen mango",
-            "1/2 cup unsweetened almond milk",
-            "1 tbsp almond butter",
-            "Toppings: sliced banana, berries, granola, chia seeds"
-          ],
-          instructions: [
-            "Add spinach and almond milk to blender first.",
-            "Blend until spinach is broken down.",
-            "Add frozen banana, mango, and almond butter.",
-            "Blend until thick and smooth.",
-            "Pour into a bowl.",
-            "Add your favorite toppings.",
-            "Eat with a spoon!"
-          ],
-          equipment: ["Blender", "Bowl", "Spoon"],
-          benefits: "Spinach provides iron and vitamins without affecting the sweet taste. Frozen fruit makes it thick and creamy without added sugar.",
-          tips: "Freeze ripe bananas to always have them ready for smoothies."
-        }
-      ];
-      
-      for (const recipe of sampleRecipes) {
-        await storage.createRecipe(recipe);
+          ingredients: recipe.ingredients.map(formatIngredient),
+          instructions: recipe.steps,
+          equipment: recipe.equipment,
+          benefits: recipe.antiInflammatoryBenefits.join(" "),
+          antiInflammatoryBenefits: recipe.antiInflammatoryBenefits,
+          tips: recipe.tips,
+        };
+        await storage.createRecipe(dbRecipe);
       }
       
       // Seed resources
@@ -502,7 +265,7 @@ export async function registerRoutes(
         await storage.createResource(resource);
       }
       
-      res.json({ message: "Database seeded successfully", recipes: sampleRecipes.length, resources: sampleResources.length });
+      res.json({ message: "Database seeded successfully", recipes: recipesData.length, resources: sampleResources.length });
     } catch (error) {
       console.error("Error seeding database:", error);
       res.status(500).json({ error: "Failed to seed database" });

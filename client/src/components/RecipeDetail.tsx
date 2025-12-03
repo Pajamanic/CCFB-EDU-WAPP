@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Users, Leaf, ChefHat, Printer, Share2 } from "lucide-
 export interface RecipeDetailData {
   id: string;
   title: string;
+  shortDescription?: string;
   image: string;
   prepTime: string;
   cookTime?: string;
@@ -15,6 +16,7 @@ export interface RecipeDetailData {
   instructions: string[];
   equipment: string[];
   benefits?: string;
+  antiInflammatoryBenefits?: string[];
   tips?: string;
 }
 
@@ -113,13 +115,42 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
             ))}
           </div>
 
-          {recipe.benefits && (
-            <Card className="p-4 bg-primary/5 border-primary/20 mb-6">
+          {/* 
+            ANTI-INFLAMMATORY BENEFITS SECTION
+            Displays health benefits as a simple bullet list.
+            Uses low-literacy friendly language.
+            [CCFB DIETITIAN REVIEW] markers indicate content for dietitian approval.
+          */}
+          {recipe.antiInflammatoryBenefits && recipe.antiInflammatoryBenefits.length > 0 ? (
+            <Card className="p-4 bg-primary/5 border-primary/20 mb-6" data-testid="section-benefits">
+              <div className="flex items-start gap-3">
+                <Leaf className="h-5 w-5 text-primary shrink-0 mt-1" />
+                <div className="flex-1">
+                  <h3 className="font-semibold text-foreground mb-3">
+                    Why This Recipe Is Good For You
+                  </h3>
+                  <ul className="space-y-2">
+                    {recipe.antiInflammatoryBenefits.map((benefit, index) => (
+                      <li 
+                        key={index}
+                        className="flex items-start gap-2 text-sm text-muted-foreground leading-relaxed"
+                        data-testid={`text-benefit-${index}`}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Card>
+          ) : recipe.benefits ? (
+            <Card className="p-4 bg-primary/5 border-primary/20 mb-6" data-testid="section-benefits">
               <div className="flex items-start gap-3">
                 <Leaf className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">
-                    Anti-Inflammatory Benefits
+                    Why This Recipe Is Good For You
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {recipe.benefits}
@@ -127,7 +158,7 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
                 </div>
               </div>
             </Card>
-          )}
+          ) : null}
 
           {recipe.equipment.length > 0 && (
             <section className="mb-6">

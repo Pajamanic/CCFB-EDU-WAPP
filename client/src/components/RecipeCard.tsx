@@ -5,6 +5,7 @@ import { Clock, Users, Leaf } from "lucide-react";
 export interface Recipe {
   id: string;
   title: string;
+  shortDescription?: string;
   image: string;
   prepTime: string;
   servings: number;
@@ -14,6 +15,7 @@ export interface Recipe {
   budgetLevel?: string;
   dietaryTags?: string[];
   timeCategory?: string;
+  antiInflammatoryBenefits?: string[];
 }
 
 interface RecipeCardProps {
