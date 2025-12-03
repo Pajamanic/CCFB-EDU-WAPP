@@ -1,0 +1,40 @@
+Project goal
+Build a small, mobile first web app for Chester County Food Bank (PA) that focuses on interactive nutrition education for common health conditions and provides a medically tailored food/recipe databank.
+
+This web app will be linked from the CCFB website and is meant for community members who want simple, clear guidance on how to eat for their health conditions using accessible foods.
+
+Target users
+• Adults in Chester County living with or at risk for conditions such as diabetes, high blood pressure, and heart disease.
+• Many have limited time, limited data, and may have lower health literacy.
+• Most will use the app on a phone.
+
+Core features for the first version
+
+Condition hub
+• A simple page that lists common conditions (for example: Type 2 Diabetes, High Blood Pressure, High Cholesterol / Heart Disease, General Inflammation, Pre diabetes).
+• Each condition links to its own page.
+
+Interactive condition pages
+For each condition page:
+• Simple explanation of the condition’s relationship with food.
+• “Foods to choose more often” and “Foods to limit” sections.
+• Visual / interactive elements like cards, toggles, or very simple quizzes to reinforce learning (for example: “tap to sort foods into ‘better choice’ vs ‘limit’”).
+• Clear, low literacy friendly guidance on portion ideas and practical swaps.
+
+Medically tailored food/recipe databank
+• A searchable, filterable database where users can:
+– Select one or more conditions (for example diabetes, hypertension).
+– Select dietary restrictions (for example vegetarian, lactose free, nut free).
+• See:
+– Recommended foods for that condition.
+– Foods to avoid or limit for that condition.
+– Tailored recipe suggestions that fit both the condition and dietary needs.
+
+Anti inflammatory & pattern based guidance
+• Simple education on anti inflammatory eating patterns such as the Mediterranean style diet.
+• Show how these patterns connect to the conditions (for example heart health, blood sugar, inflammation).
+
+Design and accessibility
+• Mobile first responsive design.
+• Large touch targets, high contrast text, and simple navigation labels.
+• Fast loading pages with minimal heavy assets, suitable for limited data plans.
