@@ -97,7 +97,7 @@ const foodsToEatMore = [
   {
     name: "Healthy Fats",
     examples: "Olive oil, avocado, fish like salmon",
-    benefit: "Help reduce swelling in your body",
+    benefit: "Good for your heart and help fight inflammation",
     icon: Droplets,
     color: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400",
   },
@@ -111,19 +111,19 @@ const foodsToEatLess = [
   {
     name: "Sugary Drinks",
     examples: "Soda, sweet tea, energy drinks, fruit punch",
-    reason: "Can make swelling in your body worse",
+    reason: "Can spike blood sugar and increase inflammation in your body",
     icon: CupSoda,
   },
   {
     name: "Fried Foods",
     examples: "French fries, fried chicken, doughnuts",
-    reason: "Hard on your heart over time",
+    reason: "Can raise blood pressure and increase risk of heart problems",
     icon: Flame,
   },
   {
     name: "Processed Snacks",
     examples: "Chips, cookies, candy, packaged cakes",
-    reason: "Have ingredients that can cause swelling",
+    reason: "Often high in salt, sugar, and fats that promote inflammation",
     icon: Cookie,
   },
 ];
