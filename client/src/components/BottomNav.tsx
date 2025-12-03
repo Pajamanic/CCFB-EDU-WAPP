@@ -1,11 +1,9 @@
-import { Home, UtensilsCrossed, MapPin, BookOpen, HeartPulse } from "lucide-react";
+import { Home, UtensilsCrossed, BookOpen } from "lucide-react";
 import { useLocation, Link } from "wouter";
 
 const navItems = [
   { path: "/", label: "Home", icon: Home },
   { path: "/recipes", label: "Recipes", icon: UtensilsCrossed },
-  { path: "/conditions", label: "Conditions", icon: HeartPulse },
-  { path: "/resources", label: "Resources", icon: MapPin },
   { path: "/learn", label: "Learn", icon: BookOpen },
 ];
 

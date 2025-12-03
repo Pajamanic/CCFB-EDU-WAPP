@@ -45,7 +45,7 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                   <Input
                     type="search"
-                    placeholder="Search recipes or resources..."
+                    placeholder="Search recipes..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="pl-10 h-12 text-base"
@@ -70,12 +70,6 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
             <Link href="/recipes">
               <Button variant="ghost" data-testid="nav-recipes-desktop">Recipes</Button>
             </Link>
-            <Link href="/resources">
-              <Button variant="ghost" data-testid="nav-resources-desktop">Resources</Button>
-            </Link>
-            <Link href="/conditions">
-              <Button variant="ghost" data-testid="nav-conditions-desktop">Conditions</Button>
-            </Link>
             <Link href="/learn">
               <Button variant="ghost" data-testid="nav-learn-desktop">Learn</Button>
             </Link>
@@ -88,7 +82,7 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search recipes or resources..."
+                placeholder="Search recipes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 h-12 text-base"

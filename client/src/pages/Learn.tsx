@@ -1,4 +1,6 @@
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 import { 
   Leaf, 
   Cherry, 
@@ -13,18 +15,44 @@ import {
   AlertTriangle,
   CupSoda,
   Flame,
-  Cookie
+  Cookie,
+  Activity,
+  ArrowRight,
+  Droplet
 } from "lucide-react";
 import AccordionFAQ from "@/components/AccordionFAQ";
 
 /* =============================================================================
    CHESTER COUNTY FOOD BANK - LEARN PAGE
-   Educational content about anti-inflammatory eating
+   Educational content about anti-inflammatory eating and health conditions
    
    PLACEHOLDER NOTICE FOR CCFB DIETITIANS:
    All text in this file is placeholder content. Sections marked with 
    [CCFB DIETITIAN REVIEW] can be replaced with approved content.
    ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   HEALTH CONDITIONS
+   Links to condition-specific guides
+   ----------------------------------------------------------------------------- */
+const healthConditions = [
+  {
+    id: "diabetes",
+    title: "Type 2 Diabetes",
+    description: "Learn which foods help manage blood sugar and keep you feeling good.",
+    icon: Droplet,
+    color: "bg-blue-500",
+    href: "/conditions/diabetes",
+  },
+  {
+    id: "high-blood-pressure",
+    title: "High Blood Pressure",
+    description: "Discover foods that can help lower blood pressure naturally.",
+    icon: Activity,
+    color: "bg-red-500",
+    href: "/conditions/high-blood-pressure",
+  },
+];
 
 /* -----------------------------------------------------------------------------
    FOODS TO EAT MORE OFTEN
@@ -152,6 +180,8 @@ const faqItems = [
 ];
 
 export default function Learn() {
+  const [, setLocation] = useLocation();
+
   return (
     <div className="pb-24 md:pb-8">
       <div className="max-w-3xl mx-auto px-4 md:px-6 py-6">
@@ -186,7 +216,6 @@ export default function Learn() {
             What Is Anti-Inflammatory Eating?
           </h2>
           <Card className="p-5 md:p-6">
-            {/* [CCFB DIETITIAN REVIEW] Replace paragraphs below with approved text */}
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-5">
               Some foods help your body stay healthy. Other foods can cause swelling inside your body. This swelling is called inflammation. You cannot see it, but it can make you feel tired or unwell.
             </p>
@@ -213,7 +242,6 @@ export default function Learn() {
             How This Can Help Your Health
           </h2>
           <Card className="p-5 md:p-6">
-            {/* [CCFB DIETITIAN REVIEW] Update each benefit with approved content */}
             <div className="flex items-start gap-4 mb-6">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                 <Heart className="h-6 w-6 text-primary" />
@@ -251,7 +279,56 @@ export default function Learn() {
         </section>
 
         {/* =====================================================================
-            SECTION 3: Foods to Eat More Often
+            SECTION 3: Health Conditions Guides
+            Links to detailed condition-specific pages with interactive content
+            ===================================================================== */}
+        <section className="mb-12" aria-labelledby="conditions-heading">
+          <h2 
+            id="conditions-heading"
+            className="text-2xl md:text-3xl font-semibold text-foreground mb-3"
+            data-testid="heading-health-conditions"
+          >
+            Eating for Health Conditions
+          </h2>
+          <p className="text-muted-foreground mb-6 leading-relaxed text-base md:text-lg">
+            If you have a health condition, the right foods can help you feel better. Tap a condition to learn more with interactive guides and quizzes.
+          </p>
+          
+          <div className="grid gap-4 sm:grid-cols-2">
+            {healthConditions.map((condition) => {
+              const Icon = condition.icon;
+              return (
+                <Card 
+                  key={condition.id}
+                  className="p-5 cursor-pointer hover-elevate transition-all"
+                  onClick={() => setLocation(condition.href)}
+                  data-testid={`card-condition-${condition.id}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`w-12 h-12 rounded-xl ${condition.color} flex items-center justify-center shrink-0`}>
+                      <Icon className="h-6 w-6 text-white" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold text-foreground text-lg mb-1">{condition.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-3">{condition.description}</p>
+                      <div className="flex items-center text-primary text-sm font-medium">
+                        Learn More
+                        <ArrowRight className="h-4 w-4 ml-1" />
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+
+          <p className="text-sm text-muted-foreground mt-4 text-center">
+            More condition guides coming soon: Heart Disease, Arthritis
+          </p>
+        </section>
+
+        {/* =====================================================================
+            SECTION 4: Foods to Eat More Often
             Visual cards showing healthy food categories with icons
             [CCFB DIETITIAN REVIEW] Update food names, examples, and benefits
             ===================================================================== */}
@@ -267,7 +344,6 @@ export default function Learn() {
             Try to eat some of these foods each week. Many are available at food pantries and do not cost much.
           </p>
           
-          {/* [CCFB DIETITIAN REVIEW] Food cards - update data in foodsToEatMore array above */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {foodsToEatMore.map((food) => {
               const Icon = food.icon;
@@ -290,7 +366,7 @@ export default function Learn() {
         </section>
 
         {/* =====================================================================
-            SECTION 4: Foods to Eat Less Often
+            SECTION 5: Foods to Eat Less Often
             Visual cards showing foods to limit
             [CCFB DIETITIAN REVIEW] Update food names, examples, and reasons
             ===================================================================== */}
@@ -306,7 +382,6 @@ export default function Learn() {
             You do not have to give these up completely. Just try to eat them less often.
           </p>
           
-          {/* [CCFB DIETITIAN REVIEW] Food cards - update data in foodsToEatLess array above */}
           <div className="space-y-4">
             {foodsToEatLess.map((food) => {
               const Icon = food.icon;
@@ -336,7 +411,7 @@ export default function Learn() {
         </section>
 
         {/* =====================================================================
-            SECTION 5: Small Changes You Can Start This Week
+            SECTION 6: Small Changes You Can Start This Week
             Actionable tips for people with limited time, money, and equipment
             [CCFB DIETITIAN REVIEW] Update tips with approved suggestions
             ===================================================================== */}
@@ -352,7 +427,6 @@ export default function Learn() {
             You do not need to change everything at once. Pick one or two ideas to try this week.
           </p>
           
-          {/* [CCFB DIETITIAN REVIEW] Tips - update data in weeklyChanges array above */}
           <div className="space-y-4">
             {weeklyChanges.map((tip, index) => (
               <Card 
@@ -379,7 +453,7 @@ export default function Learn() {
         </section>
 
         {/* =====================================================================
-            SECTION 6: Common Questions (FAQ)
+            SECTION 7: Common Questions (FAQ)
             [CCFB DIETITIAN REVIEW] Update Q&A with approved content
             ===================================================================== */}
         <section className="mb-12" aria-labelledby="faq-heading">
@@ -390,12 +464,11 @@ export default function Learn() {
           >
             Common Questions
           </h2>
-          {/* [CCFB DIETITIAN REVIEW] FAQ items - update data in faqItems array above */}
           <AccordionFAQ items={faqItems} />
         </section>
 
         {/* =====================================================================
-            SECTION 7: Get More Help
+            SECTION 8: Get More Help
             Contact information for Chester County Food Bank
             [CCFB DIETITIAN REVIEW] Update contact info and program details
             ===================================================================== */}
@@ -408,7 +481,6 @@ export default function Learn() {
             >
               Need More Help?
             </h2>
-            {/* [CCFB DIETITIAN REVIEW] Update program information below */}
             <p className="text-muted-foreground leading-relaxed mb-5 text-base md:text-lg">
               Chester County Food Bank offers free nutrition classes and cooking demos. We can help you learn more about healthy eating on a budget.
             </p>
@@ -420,13 +492,14 @@ export default function Learn() {
               >
                 Call (610) 873-6000
               </a>
-              <a
-                href="/resources"
-                className="inline-flex items-center justify-center h-12 px-6 border border-border text-foreground font-semibold rounded-lg hover:bg-accent transition-colors text-base"
-                data-testid="link-find-food"
+              <Button
+                variant="outline"
+                onClick={() => setLocation("/recipes")}
+                className="h-12 px-6 font-semibold text-base"
+                data-testid="link-browse-recipes"
               >
-                Find Food Near You
-              </a>
+                Browse Recipes
+              </Button>
             </div>
           </Card>
         </section>

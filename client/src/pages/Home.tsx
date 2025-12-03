@@ -1,5 +1,5 @@
 import { useLocation } from "wouter";
-import { UtensilsCrossed, MapPin, BookOpen } from "lucide-react";
+import { UtensilsCrossed, BookOpen } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import QuickNavCard from "@/components/QuickNavCard";
 import RecipeCard, { Recipe } from "@/components/RecipeCard";
@@ -8,7 +8,6 @@ import soupImage from "@assets/generated_images/hearty_vegetable_soup_dish.png";
 import stirFryImage from "@assets/generated_images/colorful_vegetable_stir-fry.png";
 import oatsImage from "@assets/generated_images/overnight_oats_breakfast_jar.png";
 
-// todo: remove mock functionality
 const featuredRecipes: Recipe[] = [
   {
     id: "1",
@@ -56,14 +55,8 @@ const quickNavItems = [
     href: "/recipes",
   },
   {
-    title: "Find Food Near You",
-    description: "Locate food pantries, farmers markets, and CCFB partners in Chester County.",
-    icon: MapPin,
-    href: "/resources",
-  },
-  {
     title: "Learn About Eating Well",
-    description: "Simple tips for anti-inflammatory eating on any budget.",
+    description: "Simple tips for anti-inflammatory eating and managing health conditions.",
     icon: BookOpen,
     href: "/learn",
   },
@@ -80,7 +73,7 @@ export default function Home() {
           setLocation(`/recipes?q=${encodeURIComponent(query)}`);
         }}
         onExploreRecipes={() => setLocation("/recipes")}
-        onFindResources={() => setLocation("/resources")}
+        onLearn={() => setLocation("/learn")}
       />
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-8">
@@ -88,7 +81,7 @@ export default function Home() {
           <h2 className="text-2xl font-bold text-foreground mb-6">
             Get Started
           </h2>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 max-w-2xl">
             {quickNavItems.map((item) => (
               <QuickNavCard
                 key={item.href}

@@ -19,12 +19,10 @@ Preferred communication style: Simple, everyday language.
 **Framework**: React 18 with TypeScript using Vite as the build tool
 
 **Routing**: Wouter for lightweight client-side routing with the following page structure:
-- Home (`/`) - Hero section with quick navigation to recipes, resources, and learning materials
+- Home (`/`) - Hero section with quick navigation to recipes and learning materials
 - Recipes (`/recipes`) - Filterable recipe catalog with search functionality
 - Recipe Detail (`/recipes/:id`) - Individual recipe view with ingredients, instructions, and nutrition benefits
-- Resources (`/resources`) - Local food assistance locations with filtering and search
-- Learn (`/learn`) - Educational content about anti-inflammatory eating
-- Conditions Hub (`/conditions`) - Card-based landing page for health condition guides
+- Learn (`/learn`) - Educational content hub about anti-inflammatory eating with integrated health condition guides
 - Condition Pages (`/conditions/:slug`) - Individual condition guides with educational content, food guidance, and interactive learning elements
 
 **UI Component System**: shadcn/ui components with Radix UI primitives, customized for the "New York" style variant. Design follows Material Design 3 principles adapted for community health accessibility.

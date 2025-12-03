@@ -7,13 +7,13 @@ import heroImage from "@assets/generated_images/community_farmers_market_hero.pn
 interface HeroSectionProps {
   onSearch?: (query: string) => void;
   onExploreRecipes?: () => void;
-  onFindResources?: () => void;
+  onLearn?: () => void;
 }
 
 export default function HeroSection({ 
   onSearch, 
   onExploreRecipes, 
-  onFindResources 
+  onLearn 
 }: HeroSectionProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -45,7 +45,7 @@ export default function HeroSection({
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search recipes or resources..."
+              placeholder="Search recipes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10 h-12 text-base bg-white/95"
@@ -67,11 +67,11 @@ export default function HeroSection({
           <Button 
             variant="outline" 
             size="lg"
-            onClick={onFindResources}
+            onClick={onLearn}
             className="h-12 px-6 text-base font-semibold bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20"
-            data-testid="button-find-resources"
+            data-testid="button-start-learning"
           >
-            Find Food Near You
+            Start Learning
           </Button>
         </div>
       </div>
