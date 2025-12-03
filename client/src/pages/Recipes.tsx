@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Search, SlidersHorizontal, X, ChevronDown, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Sheet,
   SheetContent,
@@ -16,149 +18,37 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import RecipeCard, { Recipe } from "@/components/RecipeCard";
-import grainBowl from "@assets/generated_images/mediterranean_grain_bowl_dish.png";
-import soupImage from "@assets/generated_images/hearty_vegetable_soup_dish.png";
-import stirFryImage from "@assets/generated_images/colorful_vegetable_stir-fry.png";
-import oatsImage from "@assets/generated_images/overnight_oats_breakfast_jar.png";
+import RecipeCard from "@/components/RecipeCard";
+import type { Recipe } from "@shared/schema";
 
 const filterGroups = {
   mealType: {
     label: "Meal Type",
-    options: ["Breakfast", "Lunch", "Dinner", "Snack"],
+    options: ["breakfast", "lunch", "dinner", "snack"],
+    displayLabels: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack" },
   },
   budgetLevel: {
     label: "Budget",
-    options: ["Budget-Friendly"],
+    options: ["budget-friendly", "moderate"],
+    displayLabels: { "budget-friendly": "Budget-Friendly", moderate: "Moderate" },
   },
   dietary: {
     label: "Dietary",
-    options: ["Vegetarian", "Dairy-Free", "Gluten-Friendly"],
+    options: ["vegetarian", "vegan", "gluten-free"],
+    displayLabels: { vegetarian: "Vegetarian", vegan: "Vegan", "gluten-free": "Gluten-Free" },
   },
   cookingStyle: {
     label: "Cooking Style",
-    options: ["Quick", "One Pot", "No-Cook", "Freezer-Friendly"],
-  },
-  nutrition: {
-    label: "Nutrition",
-    options: ["High Fiber", "High Protein"],
+    options: ["quick", "no-cook", "batch-cooking"],
+    displayLabels: { quick: "Quick", "no-cook": "No-Cook", "batch-cooking": "Batch Cooking" },
   },
 };
-
-// todo: remove mock functionality
-const allRecipes: Recipe[] = [
-  {
-    id: "1",
-    title: "Mediterranean Grain Bowl",
-    image: grainBowl,
-    prepTime: "25 min",
-    servings: 4,
-    tags: ["Budget-Friendly", "High Fiber", "Vegetarian"],
-    isAntiInflammatory: true,
-    mealType: "Lunch",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Vegetarian"],
-    timeCategory: "Quick",
-  },
-  {
-    id: "2",
-    title: "Hearty Vegetable Soup",
-    image: soupImage,
-    prepTime: "30 min",
-    servings: 6,
-    tags: ["One Pot", "Freezer-Friendly", "Budget-Friendly"],
-    isAntiInflammatory: true,
-    mealType: "Dinner",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Vegetarian", "Dairy-Free"],
-    timeCategory: "One Pot",
-  },
-  {
-    id: "3",
-    title: "Quick Vegetable Stir-Fry",
-    image: stirFryImage,
-    prepTime: "20 min",
-    servings: 4,
-    tags: ["Quick", "Dairy-Free", "High Fiber"],
-    isAntiInflammatory: true,
-    mealType: "Dinner",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Dairy-Free", "Vegetarian"],
-    timeCategory: "Quick",
-  },
-  {
-    id: "4",
-    title: "Overnight Oats with Berries",
-    image: oatsImage,
-    prepTime: "5 min",
-    servings: 1,
-    tags: ["Breakfast", "No-Cook", "Quick"],
-    isAntiInflammatory: true,
-    mealType: "Breakfast",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Vegetarian"],
-    timeCategory: "No-Cook",
-  },
-  {
-    id: "5",
-    title: "Black Bean Tacos",
-    image: grainBowl,
-    prepTime: "15 min",
-    servings: 4,
-    tags: ["Quick", "Budget-Friendly", "Vegetarian"],
-    isAntiInflammatory: true,
-    mealType: "Dinner",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Vegetarian", "Dairy-Free"],
-    timeCategory: "Quick",
-  },
-  {
-    id: "6",
-    title: "Lentil Curry",
-    image: soupImage,
-    prepTime: "35 min",
-    servings: 6,
-    tags: ["One Pot", "Vegetarian", "High Fiber"],
-    isAntiInflammatory: true,
-    mealType: "Dinner",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Vegetarian", "Dairy-Free", "Gluten-Friendly"],
-    timeCategory: "One Pot",
-  },
-  {
-    id: "7",
-    title: "Berry Smoothie Bowl",
-    image: oatsImage,
-    prepTime: "10 min",
-    servings: 1,
-    tags: ["Breakfast", "No-Cook", "Quick", "Dairy-Free"],
-    isAntiInflammatory: true,
-    mealType: "Breakfast",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Dairy-Free", "Vegetarian"],
-    timeCategory: "No-Cook",
-  },
-  {
-    id: "8",
-    title: "Hummus Veggie Wrap",
-    image: grainBowl,
-    prepTime: "10 min",
-    servings: 2,
-    tags: ["Lunch", "Quick", "Vegetarian"],
-    isAntiInflammatory: true,
-    mealType: "Lunch",
-    budgetLevel: "Budget-Friendly",
-    dietaryTags: ["Vegetarian", "Dairy-Free"],
-    timeCategory: "Quick",
-  },
-];
 
 type FilterSelections = {
   mealType: string[];
   budgetLevel: string[];
   dietary: string[];
   cookingStyle: string[];
-  nutrition: string[];
 };
 
 export default function Recipes() {
@@ -171,7 +61,27 @@ export default function Recipes() {
     budgetLevel: [],
     dietary: [],
     cookingStyle: [],
-    nutrition: [],
+  });
+
+  const buildQueryString = () => {
+    const params = new URLSearchParams();
+    if (searchQuery) params.set("search", searchQuery);
+    if (selectedFilters.mealType.length) params.set("mealType", selectedFilters.mealType.join(","));
+    if (selectedFilters.budgetLevel.length) params.set("budgetLevel", selectedFilters.budgetLevel.join(","));
+    if (selectedFilters.dietary.length) params.set("dietary", selectedFilters.dietary.join(","));
+    if (selectedFilters.cookingStyle.length) params.set("cookingStyle", selectedFilters.cookingStyle.join(","));
+    return params.toString();
+  };
+
+  const { data: recipes, isLoading, error } = useQuery<Recipe[]>({
+    queryKey: ["/api/recipes", searchQuery, selectedFilters],
+    queryFn: async () => {
+      const queryString = buildQueryString();
+      const url = queryString ? `/api/recipes?${queryString}` : "/api/recipes";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch recipes");
+      return res.json();
+    },
   });
 
   const handleFilterChange = (group: keyof FilterSelections, filter: string) => {
@@ -189,52 +99,14 @@ export default function Recipes() {
       budgetLevel: [],
       dietary: [],
       cookingStyle: [],
-      nutrition: [],
     });
   };
 
   const activeFilterCount = Object.values(selectedFilters).flat().length;
 
-  const filteredRecipes = allRecipes.filter((recipe) => {
-    const matchesSearch =
-      searchQuery === "" ||
-      recipe.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      recipe.tags.some((tag) =>
-        tag.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-    const matchesMealType =
-      selectedFilters.mealType.length === 0 ||
-      selectedFilters.mealType.includes(recipe.mealType || "");
-
-    const matchesBudget =
-      selectedFilters.budgetLevel.length === 0 ||
-      selectedFilters.budgetLevel.includes(recipe.budgetLevel || "");
-
-    const matchesDietary =
-      selectedFilters.dietary.length === 0 ||
-      selectedFilters.dietary.some((tag) =>
-        (recipe.dietaryTags || []).includes(tag)
-      );
-
-    const matchesCookingStyle =
-      selectedFilters.cookingStyle.length === 0 ||
-      selectedFilters.cookingStyle.includes(recipe.timeCategory || "") ||
-      selectedFilters.cookingStyle.some((style) => recipe.tags.includes(style));
-
-    const matchesNutrition =
-      selectedFilters.nutrition.length === 0 ||
-      selectedFilters.nutrition.some((tag) => recipe.tags.includes(tag));
-
-    return (
-      matchesSearch &&
-      matchesMealType &&
-      matchesBudget &&
-      matchesDietary &&
-      matchesCookingStyle &&
-      matchesNutrition
-    );
-  });
+  const getDisplayLabel = (group: keyof typeof filterGroups, value: string) => {
+    return filterGroups[group].displayLabels[value as keyof typeof filterGroups[typeof group]["displayLabels"]] || value;
+  };
 
   const FilterContent = () => (
     <div className="space-y-6">
@@ -285,7 +157,7 @@ export default function Recipes() {
                         onClick={() => handleFilterChange(groupKey, option)}
                         data-testid={`filter-${groupKey}-${option.toLowerCase().replace(/\s+/g, "-")}`}
                       >
-                        {option}
+                        {getDisplayLabel(groupKey, option)}
                       </Badge>
                     );
                   })}
@@ -295,6 +167,23 @@ export default function Recipes() {
           );
         }
       )}
+    </div>
+  );
+
+  const RecipeCardSkeleton = () => (
+    <div className="rounded-lg border bg-card overflow-hidden">
+      <Skeleton className="aspect-video w-full" />
+      <div className="p-4">
+        <Skeleton className="h-6 w-3/4 mb-2" />
+        <div className="flex gap-4 mb-3">
+          <Skeleton className="h-4 w-16" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+        <div className="flex gap-2">
+          <Skeleton className="h-5 w-16" />
+          <Skeleton className="h-5 w-20" />
+        </div>
+      </div>
     </div>
   );
 
@@ -354,7 +243,7 @@ export default function Recipes() {
                   variant="secondary"
                   className="h-7 pl-3 pr-1 gap-1"
                 >
-                  {filter}
+                  {getDisplayLabel(group as keyof typeof filterGroups, filter)}
                   <button
                     onClick={() => handleFilterChange(group as keyof FilterSelections, filter)}
                     className="ml-1 p-1 hover:bg-background/50 rounded"
@@ -368,29 +257,63 @@ export default function Recipes() {
           </div>
         )}
 
-        <p className="text-sm text-muted-foreground mb-4">
-          Showing {filteredRecipes.length} recipe{filteredRecipes.length !== 1 ? "s" : ""}
-        </p>
-
-        {filteredRecipes.length === 0 ? (
+        {error ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground text-lg mb-2">
-              No recipes found
+            <p className="text-destructive text-lg mb-2">
+              Unable to load recipes
             </p>
             <p className="text-sm text-muted-foreground">
-              Try adjusting your search or filters
+              Please try again later
             </p>
           </div>
+        ) : isLoading ? (
+          <>
+            <p className="text-sm text-muted-foreground mb-4">Loading recipes...</p>
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <RecipeCardSkeleton key={i} />
+              ))}
+            </div>
+          </>
         ) : (
-          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredRecipes.map((recipe) => (
-              <RecipeCard
-                key={recipe.id}
-                recipe={recipe}
-                onClick={() => setLocation(`/recipes/${recipe.id}`)}
-              />
-            ))}
-          </div>
+          <>
+            <p className="text-sm text-muted-foreground mb-4">
+              Showing {recipes?.length || 0} recipe{(recipes?.length || 0) !== 1 ? "s" : ""}
+            </p>
+
+            {recipes?.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-muted-foreground text-lg mb-2">
+                  No recipes found
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Try adjusting your search or filters
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                {recipes?.map((recipe) => (
+                  <RecipeCard
+                    key={recipe.id}
+                    recipe={{
+                      id: recipe.id,
+                      title: recipe.title,
+                      image: recipe.image || "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
+                      prepTime: recipe.prepTime,
+                      servings: recipe.servings,
+                      tags: recipe.tags || [],
+                      isAntiInflammatory: recipe.isAntiInflammatory || false,
+                      mealType: recipe.mealType || undefined,
+                      budgetLevel: recipe.budgetLevel || undefined,
+                      dietaryTags: recipe.dietaryTags || [],
+                      timeCategory: recipe.timeCategory || undefined,
+                    }}
+                    onClick={() => setLocation(`/recipes/${recipe.id}`)}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

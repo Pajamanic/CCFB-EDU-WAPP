@@ -1,90 +1,12 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Search, List, MapIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import FilterChips from "@/components/FilterChips";
-import ResourceCard, { Resource } from "@/components/ResourceCard";
-
-// todo: remove mock functionality
-const allResources: Resource[] = [
-  {
-    id: "1",
-    name: "Chester County Food Bank",
-    type: "food-pantry",
-    address: "650 Pennsylvania Drive",
-    city: "Exton",
-    phone: "(610) 873-5888",
-    hours: "Mon-Fri 8am-4pm",
-    distance: "0.5 mi",
-  },
-  {
-    id: "2",
-    name: "West Chester Food Cupboard",
-    type: "food-pantry",
-    address: "143 W Market Street",
-    city: "West Chester",
-    phone: "(610) 431-3598",
-    hours: "Tue & Thu 10am-2pm",
-    distance: "2.3 mi",
-  },
-  {
-    id: "3",
-    name: "Phoenixville Farmers Market",
-    type: "farmers-market",
-    address: "Bridge Street",
-    city: "Phoenixville",
-    hours: "Saturdays 9am-1pm (May-Nov)",
-    distance: "4.1 mi",
-  },
-  {
-    id: "4",
-    name: "Kennett Square Farmers Market",
-    type: "farmers-market",
-    address: "Genesis Way",
-    city: "Kennett Square",
-    hours: "Fridays 3pm-6pm (June-Oct)",
-    distance: "8.2 mi",
-  },
-  {
-    id: "5",
-    name: "Downingtown Area Senior Center",
-    type: "meal-program",
-    address: "979 E Lancaster Avenue",
-    city: "Downingtown",
-    phone: "(610) 269-3939",
-    hours: "Lunch served Mon-Fri 11:30am",
-    distance: "5.5 mi",
-  },
-  {
-    id: "6",
-    name: "Community Garden at Ludwigs",
-    type: "community-garden",
-    address: "Ludwig Corner Road",
-    city: "Chester Springs",
-    hours: "Open daylight hours",
-    distance: "6.8 mi",
-  },
-  {
-    id: "7",
-    name: "Coatesville Area Emergency Pantry",
-    type: "food-pantry",
-    address: "742 E Lincoln Highway",
-    city: "Coatesville",
-    phone: "(610) 384-6811",
-    hours: "Wed 5pm-7pm, Sat 10am-12pm",
-    distance: "9.1 mi",
-  },
-  {
-    id: "8",
-    name: "Oxford Food Pantry",
-    type: "food-pantry",
-    address: "20 S Third Street",
-    city: "Oxford",
-    phone: "(610) 932-4476",
-    hours: "Tue & Thu 9am-12pm",
-    distance: "15.3 mi",
-  },
-];
+import ResourceCard from "@/components/ResourceCard";
+import type { Resource } from "@shared/schema";
 
 const resourceTypes = [
   "Food Pantry",
@@ -93,17 +15,45 @@ const resourceTypes = [
   "Community Garden",
 ];
 
-const typeMapping: Record<string, Resource["type"]> = {
+const typeMapping: Record<string, string> = {
   "Food Pantry": "food-pantry",
   "Farmers Market": "farmers-market",
   "Meal Program": "meal-program",
   "Community Garden": "community-garden",
 };
 
+const reverseTypeMapping: Record<string, string> = {
+  "food-pantry": "Food Pantry",
+  "farmers-market": "Farmers Market",
+  "meal-program": "Meal Program",
+  "community-garden": "Community Garden",
+};
+
 export default function Resources() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
+
+  const buildQueryString = () => {
+    const params = new URLSearchParams();
+    if (searchQuery) params.set("search", searchQuery);
+    if (selectedFilters.length > 0) {
+      const apiTypes = selectedFilters.map(f => typeMapping[f]).filter(Boolean);
+      if (apiTypes.length > 0) params.set("type", apiTypes.join(","));
+    }
+    return params.toString();
+  };
+
+  const { data: resources, isLoading, error } = useQuery<Resource[]>({
+    queryKey: ["/api/resources", searchQuery, selectedFilters],
+    queryFn: async () => {
+      const queryString = buildQueryString();
+      const url = queryString ? `/api/resources?${queryString}` : "/api/resources";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch resources");
+      return res.json();
+    },
+  });
 
   const handleFilterChange = (filter: string) => {
     setSelectedFilters((prev) =>
@@ -113,20 +63,25 @@ export default function Resources() {
     );
   };
 
-  const filteredResources = allResources.filter((resource) => {
-    const matchesSearch =
-      searchQuery === "" ||
-      resource.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      resource.city.toLowerCase().includes(searchQuery.toLowerCase());
-
-    const matchesFilters =
-      selectedFilters.length === 0 ||
-      selectedFilters.some(
-        (filter) => typeMapping[filter] === resource.type
-      );
-
-    return matchesSearch && matchesFilters;
-  });
+  const ResourceCardSkeleton = () => (
+    <div className="rounded-lg border bg-card p-4">
+      <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex-1">
+          <Skeleton className="h-6 w-3/4 mb-2" />
+          <Skeleton className="h-5 w-24" />
+        </div>
+      </div>
+      <div className="space-y-2 mb-4">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-4 w-48" />
+      </div>
+      <div className="flex gap-2">
+        <Skeleton className="h-10 flex-1" />
+        <Skeleton className="h-10 flex-1" />
+      </div>
+    </div>
+  );
 
   return (
     <div className="pb-20 md:pb-8">
@@ -195,7 +150,22 @@ export default function Resources() {
               </p>
             </div>
           </div>
-        ) : filteredResources.length === 0 ? (
+        ) : error ? (
+          <div className="text-center py-12">
+            <p className="text-destructive text-lg mb-2">
+              Unable to load resources
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Please try again later
+            </p>
+          </div>
+        ) : isLoading ? (
+          <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <ResourceCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : resources?.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground text-lg mb-2">
               No resources found
@@ -206,10 +176,18 @@ export default function Resources() {
           </div>
         ) : (
           <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {filteredResources.map((resource) => (
+            {resources?.map((resource) => (
               <ResourceCard
                 key={resource.id}
-                resource={resource}
+                resource={{
+                  id: resource.id,
+                  name: resource.name,
+                  type: resource.type as "food-pantry" | "farmers-market" | "community-garden" | "meal-program",
+                  address: resource.address,
+                  city: resource.city,
+                  phone: resource.phone || undefined,
+                  hours: resource.hours || undefined,
+                }}
                 onClick={() => console.log("Resource clicked:", resource.id)}
               />
             ))}

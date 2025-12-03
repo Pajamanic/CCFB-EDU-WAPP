@@ -8,13 +8,13 @@ export interface RecipeDetailData {
   title: string;
   image: string;
   prepTime: string;
-  cookTime: string;
+  cookTime?: string;
   servings: number;
   tags: string[];
   ingredients: string[];
   instructions: string[];
   equipment: string[];
-  benefits: string;
+  benefits?: string;
   tips?: string;
 }
 
@@ -93,10 +93,12 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
               <Clock className="h-4 w-4" />
               Prep: {recipe.prepTime}
             </span>
-            <span className="flex items-center gap-1">
-              <ChefHat className="h-4 w-4" />
-              Cook: {recipe.cookTime}
-            </span>
+            {recipe.cookTime && (
+              <span className="flex items-center gap-1">
+                <ChefHat className="h-4 w-4" />
+                Cook: {recipe.cookTime}
+              </span>
+            )}
             <span className="flex items-center gap-1">
               <Users className="h-4 w-4" />
               {recipe.servings} servings
@@ -111,19 +113,21 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
             ))}
           </div>
 
-          <Card className="p-4 bg-primary/5 border-primary/20 mb-6">
-            <div className="flex items-start gap-3">
-              <Leaf className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-              <div>
-                <h3 className="font-semibold text-foreground mb-1">
-                  Anti-Inflammatory Benefits
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {recipe.benefits}
-                </p>
+          {recipe.benefits && (
+            <Card className="p-4 bg-primary/5 border-primary/20 mb-6">
+              <div className="flex items-start gap-3">
+                <Leaf className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-foreground mb-1">
+                    Anti-Inflammatory Benefits
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {recipe.benefits}
+                  </p>
+                </div>
               </div>
-            </div>
-          </Card>
+            </Card>
+          )}
 
           {recipe.equipment.length > 0 && (
             <section className="mb-6">
