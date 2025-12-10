@@ -1,0 +1,75 @@
+The Home page is currently showing repeated recipes, such as the same black bean chili card multiple times. I want the Home page to show a small, varied set of featured recipes with no duplicates.
+
+Please update the Home page component as follows:
+
+Find the Home page component (for example Home.tsx, HomePage.tsx, or similar).
+
+Import the same recipes array that is used in the main Recipes feature.
+
+Inside the Home page component, create a featuredRecipes list in code instead of mapping directly over recipes in a way that can produce duplicates.
+
+I want featuredRecipes to:
+
+Contain no duplicate recipes by id.
+
+Prefer variety by condition tag. For example, try to pick at most one recipe for each of these condition keys:
+
+"Diabetes"
+
+"Hypertension"
+
+"HeartCholesterol"
+
+"WeightMetabolic"
+
+"Inflammation"
+
+A simple approach is:
+
+const conditionOrder = ["Diabetes", "Hypertension", "HeartCholesterol", "WeightMetabolic", "Inflammation"];
+const featuredRecipes: RecipeType[] = [];
+const usedIds = new Set<string>();
+
+conditionOrder.forEach((conditionKey) => {
+  const match = recipes.find(
+    (recipe) =>
+      recipe.conditionTags?.includes(conditionKey) &&
+      !usedIds.has(recipe.id)
+  );
+  if (match) {
+    featuredRecipes.push(match);
+    usedIds.add(match.id);
+  }
+});
+
+// Fallback: if you want a minimum number of cards, you can optionally fill from the start of the recipes array with any remaining unique recipes:
+if (featuredRecipes.length < 4) {
+  recipes.forEach((recipe) => {
+    if (!usedIds.has(recipe.id) && featuredRecipes.length < 4) {
+      featuredRecipes.push(recipe);
+      usedIds.add(recipe.id);
+    }
+  });
+}
+
+
+Adapt types and imports to match the project, but the idea is to choose at most one per condition and avoid duplicate id values.
+
+In the JSX for the Home page, render only featuredRecipes, not the full recipes list. For example:
+
+{featuredRecipes.map((recipe) => (
+  <RecipeCard key={recipe.id} recipe={recipe} />
+))}
+
+
+Use the same RecipeCard or equivalent card component that the main Recipes page already uses so routing to the detail page still works.
+
+Remove or comment out any previous hard coded or repeated recipe mapping logic that caused duplicates on the Home page.
+
+Confirm:
+
+The Home page now shows a small group of recipes, each with a unique title.
+
+The same recipe is not shown more than once.
+
+When you click a card on the Home page, it opens the correct recipe detail page.

@@ -5,13 +5,9 @@ import QuickNavCard from "@/components/QuickNavCard";
 import RecipeCard, { Recipe } from "@/components/RecipeCard";
 import { recipesData, RecipeData } from "@shared/recipesData";
 
-// Get one featured recipe per health condition for variety on the home page
-const conditionOrder = ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic"];
-const featuredRecipes: Recipe[] = conditionOrder
-  .map(condition => recipesData.find((r: RecipeData) => r.conditions?.includes(condition)))
-  .filter((r): r is RecipeData => r !== undefined)
-  .slice(0, 4)
-  .map((r): Recipe => ({
+// Helper to convert RecipeData to Recipe format for RecipeCard
+function toRecipe(r: RecipeData): Recipe {
+  return {
     id: r.id,
     title: r.title,
     shortDescription: r.shortDescription,
@@ -25,7 +21,38 @@ const featuredRecipes: Recipe[] = conditionOrder
     dietaryTags: r.dietaryTags,
     timeCategory: r.timeCategory,
     antiInflammatoryBenefits: r.antiInflammatoryBenefits,
-  }));
+  };
+}
+
+// Get one featured recipe per health condition for variety on the home page
+// Uses a Set to track used IDs and ensure no duplicates
+const conditionOrder = ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic", "inflammation-joint-pain"];
+const featuredRecipeData: RecipeData[] = [];
+const usedIds = new Set<string>();
+
+conditionOrder.forEach((conditionKey) => {
+  const match = recipesData.find(
+    (recipe) =>
+      recipe.conditions?.includes(conditionKey) &&
+      !usedIds.has(recipe.id)
+  );
+  if (match) {
+    featuredRecipeData.push(match);
+    usedIds.add(match.id);
+  }
+});
+
+// Fallback: fill to at least 4 cards if conditions didn't provide enough unique recipes
+if (featuredRecipeData.length < 4) {
+  recipesData.forEach((recipe) => {
+    if (!usedIds.has(recipe.id) && featuredRecipeData.length < 4) {
+      featuredRecipeData.push(recipe);
+      usedIds.add(recipe.id);
+    }
+  });
+}
+
+const featuredRecipes: Recipe[] = featuredRecipeData.map(toRecipe);
 
 const quickNavItems = [
   {
