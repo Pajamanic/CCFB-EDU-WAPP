@@ -1,6 +1,12 @@
 import { Droplets } from "lucide-react";
 import ConditionPageTemplate, { ConditionData } from "@/components/ConditionPageTemplate";
 
+// ============================================
+// RD REVIEW SECTION - EDUCATIONAL TEXT
+// Dietitians can update the plain language content here.
+// Keep sections and keys the same so the UI does not break.
+// ============================================
+
 /*
   =====================================================================
   TYPE 2 DIABETES CONDITION PAGE

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Check, X, ThumbsUp, ThumbsDown, RefreshCw, ChevronRight, Printer } from "lucide-react";
+import { ArrowLeft, Check, X, ThumbsUp, ThumbsDown, RefreshCw, ChevronRight, Printer, Utensils, ArrowRight } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 import type { Recipe } from "@shared/schema";
 
@@ -542,6 +542,34 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
           </p>
           {/* [PLACEHOLDER - DIETITIAN REVIEW] Quiz questions and answers need review */}
           <Quiz data={data.quiz} />
+        </section>
+
+        {/* View Tailored Recipes Button */}
+        <section className="no-print">
+          <Card className="p-6 bg-gradient-to-r from-green-50 to-green-100 dark:from-green-950/30 dark:to-green-900/30 border-green-200 dark:border-green-800">
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center shrink-0">
+                <Utensils className="h-7 w-7 text-green-600" />
+              </div>
+              <div className="text-center sm:text-left flex-1">
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Ready to Cook?
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  Find recipes specially selected for people managing {data.title.toLowerCase()}.
+                </p>
+              </div>
+              <Button 
+                size="lg"
+                onClick={() => setLocation(`/medically-tailored?condition=${data.id}`)}
+                className="w-full sm:w-auto"
+                data-testid="button-view-tailored-recipes"
+              >
+                View Tailored Recipes
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
+            </div>
+          </Card>
         </section>
 
         {/* Call to Action - hidden in print */}

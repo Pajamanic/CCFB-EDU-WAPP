@@ -13,6 +13,14 @@
    
    ============================================================================= */
 
+// ============================================
+// RD REVIEW SECTION - CONDITION FOODS
+// Dietitians can update:
+// - recommendedFoods lists
+// - limitFoods lists
+// Make changes carefully and keep the same structure.
+// ============================================
+
 export interface FoodItem {
   name: string;
   notes?: string;

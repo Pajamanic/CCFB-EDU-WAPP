@@ -1,0 +1,98 @@
+I want to add two improvements in one pass, without breaking the existing layout or logic:
+
+A “View tailored recipes for this condition” button on each condition page that auto filters the medically tailored recipes
+
+Clear RD review comments in the data files so dietitians know where to edit content
+
+Please follow these steps carefully.
+
+A) Condition page button to jump to tailored recipes
+
+On every condition detail page (Diabetes, Hypertension, Heart and Cholesterol, Weight and Metabolic Health, Inflammation and Joint Pain):
+
+Add a button near the bottom of the main content labeled:
+"View tailored recipes for this condition"
+
+When the user clicks this button:
+
+Navigate to the existing medically tailored Food and Recipes view
+
+Automatically pre select the condition filter based on the condition page they came from
+
+For example:
+
+From the Diabetes page, pre select the “Diabetes” condition filter
+
+From the Hypertension page, pre select “Hypertension”
+
+From the Heart and Cholesterol page, pre select “HeartCholesterol” or the internal condition key you are already using
+
+From Weight and Metabolic, pre select “WeightMetabolic”
+
+From Inflammation and Joint Pain, pre select “Inflammation”
+
+Implementation details:
+
+Use whatever routing and state system the app already uses. A simple pattern is:
+
+When navigating, include a query parameter or route param like ?condition=Diabetes
+
+In the medically tailored recipes page component, read this parameter on initial load and use it to set the selected condition filter state
+
+Make sure this initial pre selection happens only when the page first loads or when the route param changes, and does not interfere with users changing filters afterward.
+
+Confirm:
+
+From each condition page, clicking the button lands on the recipes view with the correct condition already selected and matching recipes visible.
+
+The user can still change filters and clear the condition if they want to browse other conditions.
+
+B) RD review comment blocks in data files
+
+I want registered dietitians to be able to open the project and quickly see where they can safely edit educational content and food lists.
+
+Please add clear comment blocks in the key data files:
+
+In the file that defines condition related food lists (for example conditionFoods.ts or similar), add a comment block at the top of the data export like:
+
+// ============================================
+// RD REVIEW SECTION - CONDITION FOODS
+// Dietitians can update:
+// - recommendedFoods lists
+// - limitFoods lists
+// Make changes carefully and keep the same structure.
+// ============================================
+
+
+In the file that defines recipes (for example recipesData.ts or similar), add a comment block at the top of the file above the recipes array export like:
+
+// ============================================
+// RD REVIEW SECTION - RECIPES
+// Dietitians can:
+// - Add new recipes by copying an existing object
+// - Edit titles, ingredients, steps, and antiInflammatoryBenefits
+// - Update conditionTags and dietaryTags as needed
+// Do not change the array or export structure.
+// ============================================
+
+
+If there is a separate file for educational text on condition pages (for example Learn page or condition intro copy), add a similar comment block at the top:
+
+// ============================================
+// RD REVIEW SECTION - EDUCATIONAL TEXT
+// Dietitians can update the plain language content here.
+// Keep sections and keys the same so the UI does not break.
+// ============================================
+
+
+Do not change any existing field names, exports, or TypeScript types. The goal is to make edit points more obvious for professionals, not to refactor.
+
+C) Confirmation
+
+After you make these changes, please confirm:
+
+Clicking “View tailored recipes for this condition” on each condition page jumps to the medically tailored recipes view with the correct condition filter pre selected.
+
+The recipes and filters still work normally if the user adjusts them.
+
+The comment blocks are added to the condition food data, recipes data, and any educational text data file, clearly marked for RD review.

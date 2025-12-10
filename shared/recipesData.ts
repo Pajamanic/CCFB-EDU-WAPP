@@ -6,6 +6,15 @@
    
    ============================================================================= */
 
+// ============================================
+// RD REVIEW SECTION - RECIPES
+// Dietitians can:
+// - Add new recipes by copying an existing object
+// - Edit titles, ingredients, steps, and antiInflammatoryBenefits
+// - Update conditions and dietaryTags as needed
+// Do not change the array or export structure.
+// ============================================
+
 /* -----------------------------------------------------------------------------
    HOW TO ADD A NEW RECIPE
    

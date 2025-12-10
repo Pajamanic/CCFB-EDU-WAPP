@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { useLocation } from "wouter";
+import { useState, useMemo, useEffect } from "react";
+import { useLocation, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -58,8 +58,22 @@ const dietaryOptions = [
 
 export default function MedicallyTailoredSearch() {
   const [, setLocation] = useLocation();
+  const searchString = useSearch();
   const [selectedCondition, setSelectedCondition] = useState<string>("");
   const [selectedDietary, setSelectedDietary] = useState<string>("");
+
+  // Read condition from URL query parameter on initial load
+  useEffect(() => {
+    const params = new URLSearchParams(searchString);
+    const conditionParam = params.get("condition");
+    if (conditionParam) {
+      // Validate that the condition exists in our options
+      const validCondition = conditionOptions.find(c => c.id === conditionParam);
+      if (validCondition) {
+        setSelectedCondition(conditionParam);
+      }
+    }
+  }, [searchString]);
 
   const conditionData = useMemo(() => {
     if (!selectedCondition) return null;
