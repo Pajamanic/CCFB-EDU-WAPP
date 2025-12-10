@@ -17,6 +17,7 @@ export interface IStorage {
   getRecipes(filters?: RecipeFilters): Promise<Recipe[]>;
   getRecipeById(id: string): Promise<Recipe | undefined>;
   createRecipe(recipe: InsertRecipe): Promise<Recipe>;
+  createRecipeWithId(recipe: InsertRecipe & { id: string }): Promise<Recipe>;
   
   // Resources
   getResources(filters?: ResourceFilters): Promise<Resource[]>;
@@ -150,6 +151,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createRecipe(recipe: InsertRecipe): Promise<Recipe> {
+    const [newRecipe] = await db.insert(recipes).values(recipe).returning();
+    return newRecipe;
+  }
+
+  async createRecipeWithId(recipe: InsertRecipe & { id: string }): Promise<Recipe> {
     const [newRecipe] = await db.insert(recipes).values(recipe).returning();
     return newRecipe;
   }

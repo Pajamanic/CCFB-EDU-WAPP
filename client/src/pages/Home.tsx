@@ -3,49 +3,29 @@ import { UtensilsCrossed, BookOpen } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import QuickNavCard from "@/components/QuickNavCard";
 import RecipeCard, { Recipe } from "@/components/RecipeCard";
-import grainBowl from "@assets/generated_images/mediterranean_grain_bowl_dish.png";
-import soupImage from "@assets/generated_images/hearty_vegetable_soup_dish.png";
-import stirFryImage from "@assets/generated_images/colorful_vegetable_stir-fry.png";
-import oatsImage from "@assets/generated_images/overnight_oats_breakfast_jar.png";
+import { recipesData, RecipeData } from "@shared/recipesData";
 
-const featuredRecipes: Recipe[] = [
-  {
-    id: "1",
-    title: "Mediterranean Grain Bowl",
-    image: grainBowl,
-    prepTime: "25 min",
-    servings: 4,
-    tags: ["Budget-Friendly", "High Fiber"],
-    isAntiInflammatory: true,
-  },
-  {
-    id: "2",
-    title: "Hearty Vegetable Soup",
-    image: soupImage,
-    prepTime: "30 min",
-    servings: 6,
-    tags: ["One Pot", "Freezer-Friendly"],
-    isAntiInflammatory: true,
-  },
-  {
-    id: "3",
-    title: "Quick Vegetable Stir-Fry",
-    image: stirFryImage,
-    prepTime: "20 min",
-    servings: 4,
-    tags: ["Quick", "Dairy-Free"],
-    isAntiInflammatory: true,
-  },
-  {
-    id: "4",
-    title: "Overnight Oats",
-    image: oatsImage,
-    prepTime: "5 min",
-    servings: 1,
-    tags: ["Breakfast", "No-Cook"],
-    isAntiInflammatory: true,
-  },
-];
+// Get one featured recipe per health condition for variety on the home page
+const conditionOrder = ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic"];
+const featuredRecipes: Recipe[] = conditionOrder
+  .map(condition => recipesData.find((r: RecipeData) => r.conditions?.includes(condition)))
+  .filter((r): r is RecipeData => r !== undefined)
+  .slice(0, 4)
+  .map((r): Recipe => ({
+    id: r.id,
+    title: r.title,
+    shortDescription: r.shortDescription,
+    image: r.image,
+    prepTime: r.prepTime,
+    servings: r.servings,
+    tags: r.tags,
+    isAntiInflammatory: r.antiInflammatoryBenefits && r.antiInflammatoryBenefits.length > 0,
+    mealType: r.mealType,
+    budgetLevel: r.budgetLevel,
+    dietaryTags: r.dietaryTags,
+    timeCategory: r.timeCategory,
+    antiInflammatoryBenefits: r.antiInflammatoryBenefits,
+  }));
 
 const quickNavItems = [
   {

@@ -153,6 +153,7 @@ export async function registerRoutes(
          ----------------------------------------------------------------------- */
       for (const recipe of recipesData) {
         const dbRecipe = {
+          id: recipe.id, // Use the ID from the data file for consistent routing
           title: recipe.title,
           shortDescription: recipe.shortDescription,
           image: recipe.image,
@@ -175,7 +176,7 @@ export async function registerRoutes(
           antiInflammatoryBenefits: recipe.antiInflammatoryBenefits,
           tips: recipe.tips,
         };
-        await storage.createRecipe(dbRecipe);
+        await storage.createRecipeWithId(dbRecipe);
       }
       
       // Seed resources
