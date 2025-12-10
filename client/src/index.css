@@ -399,9 +399,65 @@
   .recipe-print-card {
     border: 1px solid #ccc !important;
     padding: 10pt !important;
-    margin-bottom: 8pt !important;
+    margin-bottom: 12pt !important;
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+
+  /* Print sections - keep headings with content */
+  .print-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Print food lists - simple bulleted format */
+  .print-food-list {
+    list-style: disc !important;
+    padding-left: 20pt !important;
+    margin-bottom: 12pt !important;
+  }
+
+  .print-food-list li {
+    margin-bottom: 6pt !important;
+    line-height: 1.5 !important;
+  }
+
+  .print-food-item strong {
+    color: black !important;
+  }
+
+  /* Print ingredients list */
+  .print-ingredients-list {
+    list-style: disc !important;
+    padding-left: 18pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .print-ingredients-list li {
+    margin-bottom: 3pt !important;
+  }
+
+  /* Print directions list */
+  .print-directions-list {
+    list-style: decimal !important;
+    padding-left: 18pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .print-directions-list li {
+    margin-bottom: 4pt !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Print benefits text - ensure proper spacing */
+  .print-benefits {
+    line-height: 1.5 !important;
+  }
+
+  /* Hide internal review markers from print - add class to elements containing review text */
+  .rd-review-marker,
+  [data-rd-review] {
+    display: none !important;
   }
 
   /* Print footer styling */

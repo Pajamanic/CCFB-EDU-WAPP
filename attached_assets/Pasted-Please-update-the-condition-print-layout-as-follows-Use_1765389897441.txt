@@ -1,0 +1,106 @@
+Please update the condition print layout as follows. Use @media print plus small component tweaks as needed.
+
+Print the full recipe content in condition guides
+
+In the printed Diabetes guide, under “Sample Recipes for Type 2 Diabetes”, I currently see:
+
+A recipe title
+
+Prep / Cook / Serves
+
+A run together paragraph of benefit text
+
+There are no ingredients or step by step directions printed.
+
+For the condition print view, update the sample recipe section so that each printed recipe includes:
+
+Recipe title
+
+Prep / Cook / Serves
+
+An Ingredients list
+
+A Steps or Directions list
+
+A short benefits paragraph (clean sentences, not run together)
+
+You can reuse the same data that the recipe detail page already uses for ingredients and steps, but render it in a simplified stacked layout for print.
+
+Remove or change “tap” language in print mode
+
+In the printed Diabetes guide there is text like “Tap each one to learn more,” which makes sense on screen but not on paper.
+
+In @media print:
+
+Either hide that line completely, or
+
+Replace it only in print mode with something like:
+“These food groups can help. Talk with your dietitian for more examples.”
+
+The goal is that printed pages never refer to tapping or clicking.
+
+Make “Foods to choose” and “Foods to limit” look like simple lists in print
+
+Right now the printed guide shows the card titles (for example Non-Starchy Vegetables, Whole Grains, Lean Proteins, Healthy Fats, Berries, and Sugary Drinks, Fried Foods, etc.) in a way that looks like UI labels instead of a handout list.
+
+In the print layout:
+
+Render “Foods to choose more often” and “Foods to limit” as simple <ul><li>...</li></ul> lists or a similar clear text format.
+
+If there are short descriptions for those items available, it is fine to show a short one sentence explanation under each list item.
+
+Clean up recipe benefit text and internal flags
+
+Benefit text for the sample recipes is currently printing as several sentences smashed together with missing punctuation and includes markers like [CCFB DIETITIAN REVIEW] inline with the public text.
+
+Please:
+
+Ensure benefits print as normal sentences with proper spacing and periods.
+
+Hide internal flags like [CCFB DIETITIAN REVIEW] in print mode or move them into comments so they are not visible in the printed guide.
+
+Fix headings that are separated from their lists by page breaks
+
+In the current printout, some section titles are at the bottom of a page and their content starts at the top of the next page. For example:
+
+“Foods to Choose More Often” appears at the bottom of one page and the actual list of foods starts on the next page.
+
+The same issue can happen for “Foods to Limit” and the recipe section heading.
+
+Please update the print layout so that:
+
+A section heading and its content stay together on the same page whenever possible.
+
+Headings are not left orphaned at the bottom of a page without at least one item of content below them.
+
+A simple pattern is:
+
+Wrap each print section (for example heading plus its list or heading plus its recipe block) in a container with a class like .print-section.
+
+In the @media print stylesheet, set something like:
+
+page-break-inside: avoid; and break-inside: avoid; on that container so the browser tries to keep each section together.
+
+Optionally set page-break-after: avoid; or break-after: avoid; on the heading element so a page break is not inserted directly after a heading.
+
+The goal is that in print, you see “Foods to Choose More Often” immediately followed by its list on the same page, and likewise for “Foods to Limit” and the recipe section.
+
+Do not change the core print mechanism
+
+Keep the existing print button and window.print() behavior as is.
+
+Keep the condition title and main explanation sections.
+
+Keep the disclaimer at the bottom of the page.
+
+Apply these changes only to the print specific layout for the condition guide.
+
+After making these changes, please confirm that when I print the Diabetes condition guide I see:
+
+A clear list under “Foods to choose more often” and “Foods to limit,” with the heading and list on the same page.
+
+Each sample recipe in the guide has its title, ingredients, steps, and benefit text.
+
+No references to “tap” or “click” appear in the printed guide.
+
+Internal review markers like [CCFB DIETITIAN REVIEW] are not visible in the printed output.

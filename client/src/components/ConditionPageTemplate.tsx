@@ -8,6 +8,16 @@ import { ArrowLeft, Check, X, ThumbsUp, ThumbsDown, RefreshCw, ChevronRight, Pri
 import { LucideIcon } from "lucide-react";
 import type { Recipe } from "@shared/schema";
 
+// Helper to strip internal review markers from text for print output
+function stripReviewMarkers(text: string): string {
+  if (!text) return "";
+  return text
+    .replace(/\[CCFB DIETITIAN REVIEW\]/gi, "")
+    .replace(/\[PLACEHOLDER.*?\]/gi, "")
+    .replace(/\[RD REVIEW.*?\]/gi, "")
+    .trim();
+}
+
 /*
   =====================================================================
   CONDITION PAGE TEMPLATE
@@ -416,7 +426,7 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
 
       <div className="max-w-4xl mx-auto px-4 md:px-6 py-6 space-y-10">
         {/* What Is It Section */}
-        <section aria-labelledby="what-is-it-heading">
+        <section aria-labelledby="what-is-it-heading" className="print-section">
           <h2 
             id="what-is-it-heading"
             className="text-2xl font-semibold text-foreground mb-4"
@@ -424,7 +434,6 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
           >
             {data.whatIsIt.heading}
           </h2>
-          {/* [PLACEHOLDER - DIETITIAN REVIEW] All content below needs review */}
           <div className="space-y-4">
             {data.whatIsIt.paragraphs.map((paragraph, index) => (
               <p key={index} className="text-muted-foreground text-lg leading-relaxed">
@@ -435,9 +444,9 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
         </section>
 
         {/* Foods to Choose Section */}
-        <section aria-labelledby="foods-choose-heading">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+        <section aria-labelledby="foods-choose-heading" className="print-section">
+          <div className="flex items-center gap-3 mb-4 print:block">
+            <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center print:hidden">
               <Check className="h-5 w-5 text-green-600" />
             </div>
             <div>
@@ -450,21 +459,35 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
               </h2>
             </div>
           </div>
-          {/* [PLACEHOLDER - DIETITIAN REVIEW] Food recommendations need review */}
-          <p className="text-muted-foreground mb-4">
-            {data.foodsToChoose.description}
+          {/* Screen: Interactive tap instruction */}
+          <p className="text-muted-foreground mb-4 print:hidden">
+            {data.foodsToChoose.description} Tap each one to learn more.
           </p>
-          <div className="space-y-3">
+          {/* Print: Static instruction without tap language */}
+          <p className="text-muted-foreground mb-4 hidden print:block">
+            These food groups can help. Talk with your dietitian for more examples.
+          </p>
+          {/* Screen: Interactive food cards */}
+          <div className="space-y-3 print:hidden">
             {data.foodsToChoose.foods.map((food) => (
               <FoodCard key={food.name} food={food} variant="choose" />
             ))}
           </div>
+          {/* Print: Simple list format */}
+          <ul className="hidden print:block print-food-list">
+            {data.foodsToChoose.foods.map((food) => (
+              <li key={food.name} className="print-food-item">
+                <strong>{food.name}</strong>
+                {food.description && <span> — {food.description}</span>}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Foods to Limit Section */}
-        <section aria-labelledby="foods-limit-heading">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+        <section aria-labelledby="foods-limit-heading" className="print-section">
+          <div className="flex items-center gap-3 mb-4 print:block">
+            <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center print:hidden">
               <X className="h-5 w-5 text-red-500" />
             </div>
             <div>
@@ -477,19 +500,33 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
               </h2>
             </div>
           </div>
-          {/* [PLACEHOLDER - DIETITIAN REVIEW] Foods to limit need review */}
-          <p className="text-muted-foreground mb-4">
-            {data.foodsToLimit.description}
+          {/* Screen: Interactive tap instruction */}
+          <p className="text-muted-foreground mb-4 print:hidden">
+            {data.foodsToLimit.description} Tap each one to learn more.
           </p>
-          <div className="space-y-3">
+          {/* Print: Static instruction without tap language */}
+          <p className="text-muted-foreground mb-4 hidden print:block">
+            Try to limit these foods when possible. Your dietitian can help you find alternatives.
+          </p>
+          {/* Screen: Interactive food cards */}
+          <div className="space-y-3 print:hidden">
             {data.foodsToLimit.foods.map((food) => (
               <FoodCard key={food.name} food={food} variant="limit" />
             ))}
           </div>
+          {/* Print: Simple list format */}
+          <ul className="hidden print:block print-food-list">
+            {data.foodsToLimit.foods.map((food) => (
+              <li key={food.name} className="print-food-item">
+                <strong>{food.name}</strong>
+                {food.description && <span> — {food.description}</span>}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Portion Tips Section */}
-        <section aria-labelledby="portion-tips-heading">
+        <section aria-labelledby="portion-tips-heading" className="print-section">
           <Card className="p-5 bg-accent/50">
             <h2 
               id="portion-tips-heading"
@@ -593,19 +630,51 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
 
         {/* Print-only: Sample Recipes Section */}
         {sampleRecipes.length > 0 && (
-          <section className="hidden print:block" aria-hidden="true">
+          <section className="hidden print:block print-section" aria-hidden="true">
             <h2 className="print-section-title text-xl font-semibold mb-4">
               Sample Recipes for {data.title}
             </h2>
-            <div className="space-y-4">
+            <div className="print-recipes-container">
               {sampleRecipes.map((recipe) => (
-                <div key={recipe.id} className="recipe-print-card border p-4">
+                <div key={recipe.id} className="recipe-print-card border p-4 mb-4">
                   <h3 className="font-semibold text-lg mb-2">{recipe.title}</h3>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    Prep: {recipe.prepTime} {recipe.cookTime && `| Cook: ${recipe.cookTime}`} | Serves: {recipe.servings}
+                  <p className="text-sm mb-3">
+                    <strong>Prep:</strong> {recipe.prepTime} 
+                    {recipe.cookTime && <> | <strong>Cook:</strong> {recipe.cookTime}</>} 
+                    {" "}| <strong>Serves:</strong> {recipe.servings}
                   </p>
+                  
+                  {/* Ingredients */}
+                  {recipe.ingredients && recipe.ingredients.length > 0 && (
+                    <div className="mb-3">
+                      <h4 className="font-semibold text-sm mb-1">Ingredients:</h4>
+                      <ul className="print-ingredients-list text-sm">
+                        {recipe.ingredients.map((ingredient, idx) => (
+                          <li key={idx}>{ingredient}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  
+                  {/* Instructions/Steps */}
+                  {recipe.instructions && recipe.instructions.length > 0 && (
+                    <div className="mb-3">
+                      <h4 className="font-semibold text-sm mb-1">Directions:</h4>
+                      <ol className="print-directions-list text-sm">
+                        {recipe.instructions.map((step, idx) => (
+                          <li key={idx}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  
+                  {/* Benefits - cleaned up formatting with review markers stripped */}
                   {recipe.benefits && (
-                    <p className="text-sm italic">{recipe.benefits}</p>
+                    <div className="mt-3 pt-2 border-t">
+                      <p className="text-sm italic print-benefits">
+                        <strong>Health Benefits:</strong> {stripReviewMarkers(recipe.benefits)}
+                      </p>
+                    </div>
                   )}
                 </div>
               ))}
