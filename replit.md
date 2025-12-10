@@ -24,6 +24,14 @@ Preferred communication style: Simple, everyday language.
 - Recipe Detail (`/recipes/:id`) - Individual recipe view with ingredients, instructions, and nutrition benefits
 - Learn (`/learn`) - Educational content hub about anti-inflammatory eating with integrated health condition guides
 - Condition Pages (`/conditions/:slug`) - Individual condition guides with educational content, food guidance, and interactive learning elements
+- Medically Tailored Search (`/medically-tailored`) - Filter foods and recipes by health condition and dietary preferences
+
+**Medically Tailored Search Feature**:
+- Filters by 5 health conditions: Type 2 Diabetes, High Blood Pressure, Heart & Cholesterol, Weight & Metabolic Health, Inflammation & Joint Pain
+- Optional dietary filters: Vegetarian, Vegan, Gluten-Free
+- Shows recommended foods (green cards) and foods to limit (amber cards) for selected condition
+- Displays matching recipes fetched from API with condition filtering
+- All content marked as placeholder for RD (Registered Dietitian) review
 
 **UI Component System**: shadcn/ui components with Radix UI primitives, customized for the "New York" style variant. Design follows Material Design 3 principles adapted for community health accessibility.
 
