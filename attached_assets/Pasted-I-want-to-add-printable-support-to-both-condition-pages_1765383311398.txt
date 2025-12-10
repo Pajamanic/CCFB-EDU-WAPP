@@ -1,0 +1,132 @@
+I want to add printable support to both condition pages and recipe detail pages. Please implement the following:
+
+A) Printable Condition Page
+
+On every condition page (Diabetes, Hypertension, Heart & Cholesterol, Weight & Metabolic, Inflammation):
+
+Add a button labeled: “Print This Condition Guide”
+
+Clicking the button should trigger window.print()
+
+When printing a condition page, the printed output should ONLY include:
+
+The condition title
+
+Recommended foods section
+
+Foods to limit section
+
+Up to 2 related sample recipes (use existing recipe metadata for the same condition if available)
+
+A small footer note:
+“Educational only — consult a healthcare provider for personal needs.”
+
+The print mode should hide:
+
+Navigation bar / headers
+
+Footers
+
+Buttons or quizzes
+
+Search bars or text inputs
+
+Any interactive filtering UI
+
+Pagination, card shadows, or animations
+
+The printed layout should:
+
+Be a single column, simplified layout
+
+Use large, readable text (16px minimum)
+
+Use full page width with generous margins
+
+Avoid cutting text between pages
+
+B) Printable Recipe Page
+
+On every recipe detail page, add a button labeled:
+“Print Recipe”
+
+Clicking the button should trigger window.print()
+
+When printing a recipe page, the printed output should ONLY include:
+
+Recipe title
+
+Ingredients list (at the currently selected serving size)
+
+Steps / directions
+
+Short description, if available
+
+Anti-inflammatory or nutrition benefit notes, if present
+
+A small footer note:
+“Educational only — consult a healthcare provider for personal needs.”
+
+Hide in print mode:
+
+Navigation bar / headers and footers
+
+Buttons, inputs, sliders, filters
+
+Serving-size input box (but show the computed ingredient amounts)
+
+Any animations, shadows, or borders that don’t print cleanly
+
+Formatting rules:
+
+Single column layout
+
+Ingredient line formatting should allow wrapping
+
+Page breaks automatically added between recipes if the user prints multiple (optional but good if simple to implement)
+
+Use large readable text
+
+Avoid cutting steps in half between pages when possible
+
+C) Print Stylesheet
+
+Create a global print stylesheet (or scoped print CSS) that:
+
+Uses @media print to override UI
+
+Ensures that:
+
+.no-print class hides elements when printing
+
+.print-only class shows content only during printing if needed
+
+Navigation, quizzes, search bars, forms, buttons, pagination, shadows, and animations are hidden
+
+Typography is increased and margins are printable-friendly
+
+Backgrounds and unnecessary card styling are removed so text is crisp in grayscale
+
+D) Serving Size Logic
+
+The serving size adjustments for recipes should continue to function before printing
+
+Printed ingredients should reflect the serving size state at time of printing
+
+The serving-size input should remain hidden during print
+
+E) Confirmation
+
+After implementation, please confirm:
+
+Condition pages print cleanly with title, recommended foods, limit foods, 2 sample recipes, and the RD footer
+
+Recipe detail pages print cleanly with adjusted serving amounts, steps, description, nutrition notes, and the RD footer
+
+Navigation, quizzes, filters, and buttons do not appear in print output
+
+Text is readable on paper
+
+Page breaks are handled gracefully
+
+If necessary, create a CSS class we can manually apply to elements we want hidden in print mode (e.g., .no-print).
