@@ -1,0 +1,86 @@
+{
+  id: "anti_mediterranean_farro_bowl",
+  title: "Mediterranean Farro Bowl with Roasted Vegetables & Lemon Olive Oil Drizzle",
+  shortDescription:
+    "Roasted vegetables over farro with lemon and olive oil for a Mediterranean style meal that supports inflammation balance and heart health.",
+  baseServings: 4,
+  mealType: "lunch",
+  budgetLevel: "moderate",
+  timeCategory: "40plus",
+  dietaryTags: ["vegetarian", "dairyOptional"],
+  conditionTags: ["Inflammation", "HeartCholesterol", "WeightMetabolic", "Hypertension"],
+  ingredients: [
+    { name: "dry farro (or brown rice)", amount: 1, unit: "cup" },
+    { name: "medium eggplant, diced", amount: 1, unit: "each" },
+    { name: "medium zucchini, diced", amount: 1, unit: "each" },
+    { name: "medium bell pepper, diced", amount: 1, unit: "each" },
+    { name: "small red onion, sliced", amount: 1, unit: "each" },
+    { name: "olive oil for roasting", amount: 2, unit: "tablespoon" },
+    { name: "dried thyme", amount: 0.5, unit: "teaspoon" },
+    { name: "dried oregano", amount: 0.5, unit: "teaspoon" },
+    { name: "black pepper", amount: 0.25, unit: "teaspoon" },
+    { name: "salt", amount: 0.25, unit: "teaspoon", notes: "optional, to taste" },
+    { name: "olive oil for drizzle", amount: 2, unit: "tablespoon" },
+    { name: "lemon juice", amount: 2, unit: "tablespoon" },
+    { name: "Dijon mustard", amount: 0.5, unit: "teaspoon" },
+    { name: "garlic powder", amount: 0.5, unit: "teaspoon" },
+    { name: "dried oregano for drizzle", amount: 0.25, unit: "teaspoon" },
+    { name: "salt for drizzle", amount: 0.125, unit: "teaspoon", notes: "optional" },
+    { name: "crumbled feta or toasted nuts (optional)", amount: 4, unit: "tablespoon" }
+  ],
+  steps: [
+    "Cook farro according to package directions and let cool slightly.",
+    "Preheat oven to 400°F (200°C).",
+    "Toss eggplant, zucchini, bell pepper, and onion with olive oil, thyme, oregano, pepper, and optional salt, then roast 25 to 30 minutes.",
+    "Whisk olive oil, lemon juice, Dijon, garlic powder, oregano, and optional salt to make dressing.",
+    "Divide farro into bowls, add roasted vegetables, and drizzle with dressing.",
+    "Use small amounts of feta or nuts if desired."
+  ],
+  antiInflammatoryBenefits: [
+    "Mediterranean style pattern rich in olive oil, vegetables, and legumes.",
+    "Herbs and lemon provide flavor without sodium.",
+    "High fiber supports glycemic and lipid regulation."
+  ]
+},
+{
+  id: "anti_turmeric_ginger_lentil_soup",
+  title: "Turmeric Ginger Lentil Soup with Spinach",
+  shortDescription:
+    "A warming lentil soup with turmeric, ginger, vegetables, and leafy greens that supports inflammatory balance and cardiovascular health.",
+  baseServings: 4,
+  mealType: "dinner",
+  budgetLevel: "budgetFriendly",
+  timeCategory: "20to40",
+  dietaryTags: ["vegetarian", "glutenFriendly", "dairyFree"],
+  conditionTags: ["Inflammation", "HeartCholesterol", "Hypertension", "Diabetes", "WeightMetabolic"],
+  ingredients: [
+    { name: "olive oil", amount: 1, unit: "tablespoon" },
+    { name: "small yellow onion, diced", amount: 1, unit: "each" },
+    { name: "medium carrots, diced", amount: 2, unit: "each" },
+    { name: "celery stalks, diced", amount: 2, unit: "each" },
+    { name: "garlic cloves, minced", amount: 2, unit: "each" },
+    { name: "ground turmeric", amount: 1, unit: "teaspoon" },
+    { name: "ground ginger", amount: 0.5, unit: "teaspoon" },
+    { name: "cumin (optional)", amount: 0.5, unit: "teaspoon" },
+    { name: "red lentils, rinsed", amount: 1, unit: "cup" },
+    { name: "low sodium vegetable broth", amount: 4, unit: "cup" },
+    { name: "no salt added diced tomatoes", amount: 14.5, unit: "ounceCan" },
+    { name: "fresh spinach, chopped", amount: 2, unit: "cup" },
+    { name: "black pepper", amount: 0.25, unit: "teaspoon" },
+    { name: "salt", amount: 0.25, unit: "teaspoon", notes: "optional" }
+  ],
+  steps: [
+    "Heat olive oil in a large pot over medium heat.",
+    "Add onion, carrots, and celery; sauté 6 minutes.",
+    "Add garlic, turmeric, ginger, and cumin; cook 1 minute.",
+    "Stir in lentils, broth, tomatoes, and pepper; bring to a boil.",
+    "Reduce heat, cover, and simmer 15 to 18 minutes.",
+    "Stir in spinach and cook 2 to 3 minutes.",
+    "Taste and add salt only if needed."
+  ],
+  antiInflammatoryBenefits: [
+    "Turmeric and ginger provide anti-inflammatory phytonutrients.",
+    "Lentils and leafy greens supply fiber, minerals, and slow digesting carbohydrates.",
+    "Low sodium and low saturated fat support inflammation control."
+  ]
+}
