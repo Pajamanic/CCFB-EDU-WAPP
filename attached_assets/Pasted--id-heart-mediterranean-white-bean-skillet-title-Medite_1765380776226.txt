@@ -1,0 +1,75 @@
+{
+  id: "heart_mediterranean_white_bean_skillet",
+  title: "Mediterranean White Bean, Spinach & Tomato Skillet",
+  shortDescription:
+    "A fiber-rich Mediterranean style skillet with beans, spinach, and tomatoes that supports heart and cholesterol health.",
+  baseServings: 4,
+  mealType: "dinner",
+  budgetLevel: "budgetFriendly",
+  timeCategory: "20to40",
+  dietaryTags: ["vegetarian", "glutenFriendly", "dairyOptional"],
+  conditionTags: ["HeartCholesterol", "Hypertension", "Diabetes", "WeightMetabolic"],
+  ingredients: [
+    { name: "olive oil", amount: 2, unit: "tablespoon" },
+    { name: "small yellow onion, diced", amount: 1, unit: "each" },
+    { name: "garlic cloves, minced", amount: 2, unit: "each" },
+    { name: "low sodium white beans, rinsed and drained", amount: 30, unit: "ounceCan" }, // two 15 oz cans
+    { name: "no salt added diced tomatoes", amount: 14.5, unit: "ounceCan" },
+    { name: "dried oregano", amount: 1, unit: "teaspoon" },
+    { name: "dried basil", amount: 0.5, unit: "teaspoon" },
+    { name: "black pepper", amount: 0.25, unit: "teaspoon" },
+    { name: "salt", amount: 0.25, unit: "teaspoon", notes: "optional, to taste" },
+    { name: "fresh spinach or baby kale", amount: 3, unit: "cup" },
+    { name: "crumbled feta (optional)", amount: 4, unit: "tablespoon" }
+  ],
+  steps: [
+    "Heat olive oil in a large skillet over medium heat.",
+    "Add diced onion; sauté for about 5 minutes until softened.",
+    "Stir in garlic and cook 1 minute until fragrant.",
+    "Add white beans, diced tomatoes, oregano, basil, black pepper, and optional salt. Stir well.",
+    "Simmer 10 to 12 minutes, stirring occasionally, until flavors blend.",
+    "Stir in fresh spinach or baby kale and cook 2 to 3 minutes until wilted.",
+    "Serve warm. Use very small amounts of feta or omit if sodium limits are strict."
+  ],
+  antiInflammatoryBenefits: [
+    "Olive oil provides heart healthy fats instead of butter.",
+    "Beans and leafy greens offer fiber, minerals, and antioxidants.",
+    "Follows a Mediterranean style eating pattern supportive of cholesterol balance."
+  ]
+},
+{
+  id: "heart_baked_dijon_salmon",
+  title: "Baked Dijon Salmon with Lemon & Steamed Vegetables",
+  shortDescription:
+    "A simple baked salmon dish with lemon and steamed vegetables that supports heart, cholesterol, and inflammation goals.",
+  baseServings: 4,
+  mealType: "dinner",
+  budgetLevel: "moderate",
+  timeCategory: "20to40",
+  dietaryTags: ["glutenFriendly", "dairyFree"],
+  conditionTags: ["HeartCholesterol", "Hypertension", "Inflammation"],
+  ingredients: [
+    { name: "salmon fillets", amount: 1.5, unit: "pound" },
+    { name: "olive oil", amount: 1, unit: "tablespoon" },
+    { name: "Dijon mustard", amount: 2, unit: "teaspoon" },
+    { name: "lemon juice", amount: 2, unit: "teaspoon" },
+    { name: "black pepper", amount: 0.5, unit: "teaspoon" },
+    { name: "salt", amount: 0.25, unit: "teaspoon", notes: "optional" },
+    { name: "broccoli florets", amount: 2, unit: "cup" },
+    { name: "medium zucchini, sliced", amount: 1, unit: "each" },
+    { name: "baby carrots or sliced carrots", amount: 1, unit: "cup" }
+  ],
+  steps: [
+    "Preheat the oven to 375°F (190°C) and line a baking sheet with parchment paper.",
+    "In a small bowl, mix olive oil, Dijon mustard, lemon juice, black pepper, and optional salt.",
+    "Place salmon on the sheet pan and brush the mixture evenly over the fillets.",
+    "Bake for 12 to 16 minutes, or until salmon flakes easily with a fork and reaches an internal temperature of about 145°F.",
+    "Meanwhile, steam broccoli, zucchini, and carrots until tender, about 6 to 10 minutes.",
+    "Serve salmon with steamed vegetables and lemon wedges if desired."
+  ],
+  antiInflammatoryBenefits: [
+    "Salmon provides omega-3 fats that support cholesterol and inflammation balance.",
+    "Vegetables add fiber and minerals that support blood pressure and arterial health.",
+    "Uses olive oil instead of butter or creamy sauces."
+  ]
+}

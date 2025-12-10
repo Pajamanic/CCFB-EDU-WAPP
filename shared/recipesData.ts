@@ -324,6 +324,107 @@ export const recipesData: RecipeData[] = [
       "[CCFB DIETITIAN REVIEW] Potassium-rich foods help balance sodium and support healthy blood pressure"
     ],
     tips: "This stew thickens as it cools. Add a splash of broth when reheating."
+  },
+
+  /* -------------------------------------------------------------------------
+     MEDITERRANEAN WHITE BEAN, SPINACH & TOMATO SKILLET
+     A fiber-rich Mediterranean style skillet with beans, spinach, and tomatoes
+     [CCFB DIETITIAN REVIEW] - Medically tailored for heart & cholesterol health
+     ------------------------------------------------------------------------- */
+  {
+    id: "heart-mediterranean-white-bean-skillet",
+    title: "Mediterranean White Bean, Spinach & Tomato Skillet",
+    shortDescription: "A fiber-rich Mediterranean style skillet with beans, spinach, and tomatoes that supports heart and cholesterol health.",
+    image: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=400",
+    prepTime: "10 min",
+    cookTime: "20 min",
+    servings: 4,
+    baseServings: 4,
+    mealType: "dinner",
+    budgetLevel: "budget-friendly",
+    timeCategory: "medium",
+    dietaryTags: ["vegetarian", "gluten-free", "dairy-free"],
+    tags: ["skillet", "beans", "mediterranean", "heart-healthy", "one-pan"],
+    conditions: ["heart-cholesterol", "high-blood-pressure", "diabetes", "weight-metabolic"],
+    ingredients: [
+      { name: "olive oil", amount: 2, unit: "tbsp" },
+      { name: "small yellow onion, diced", amount: 1, unit: "each" },
+      { name: "garlic cloves, minced", amount: 2, unit: "each" },
+      { name: "low sodium white beans, rinsed and drained", amount: 30, unit: "oz can", notes: "two 15 oz cans" },
+      { name: "no salt added diced tomatoes", amount: 14.5, unit: "oz can" },
+      { name: "dried oregano", amount: 1, unit: "tsp" },
+      { name: "dried basil", amount: 0.5, unit: "tsp" },
+      { name: "black pepper", amount: 0.25, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional, to taste" },
+      { name: "fresh spinach or baby kale", amount: 3, unit: "cups" },
+      { name: "crumbled feta", amount: 4, unit: "tbsp", notes: "optional" }
+    ],
+    steps: [
+      "Heat olive oil in a large skillet over medium heat.",
+      "Add diced onion; sauté for about 5 minutes until softened.",
+      "Stir in garlic and cook 1 minute until fragrant.",
+      "Add white beans, diced tomatoes, oregano, basil, black pepper, and optional salt. Stir well.",
+      "Simmer 10 to 12 minutes, stirring occasionally, until flavors blend.",
+      "Stir in fresh spinach or baby kale and cook 2 to 3 minutes until wilted.",
+      "Serve warm. Use very small amounts of feta or omit if sodium limits are strict."
+    ],
+    equipment: ["Large skillet", "Cutting board", "Knife", "Can opener"],
+    antiInflammatoryBenefits: [
+      "Olive oil provides heart healthy fats instead of butter",
+      "Beans and leafy greens offer fiber, minerals, and antioxidants",
+      "Follows a Mediterranean style eating pattern supportive of cholesterol balance",
+      "[CCFB DIETITIAN REVIEW] White beans provide soluble fiber that helps reduce LDL cholesterol"
+    ],
+    tips: "Serve over brown rice or with crusty whole grain bread for a complete meal."
+  },
+
+  /* -------------------------------------------------------------------------
+     BAKED DIJON SALMON WITH LEMON & STEAMED VEGETABLES
+     A simple baked salmon dish with lemon and steamed vegetables
+     [CCFB DIETITIAN REVIEW] - Medically tailored for heart & cholesterol health
+     ------------------------------------------------------------------------- */
+  {
+    id: "heart-baked-dijon-salmon",
+    title: "Baked Dijon Salmon with Lemon & Steamed Vegetables",
+    shortDescription: "A simple baked salmon dish with lemon and steamed vegetables that supports heart, cholesterol, and inflammation goals.",
+    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
+    prepTime: "10 min",
+    cookTime: "20 min",
+    servings: 4,
+    baseServings: 4,
+    mealType: "dinner",
+    budgetLevel: "moderate",
+    timeCategory: "medium",
+    dietaryTags: ["gluten-free", "dairy-free"],
+    tags: ["salmon", "fish", "omega-3", "heart-healthy", "sheet-pan"],
+    conditions: ["heart-cholesterol", "high-blood-pressure", "inflammation-joint"],
+    ingredients: [
+      { name: "salmon fillets", amount: 1.5, unit: "lb" },
+      { name: "olive oil", amount: 1, unit: "tbsp" },
+      { name: "Dijon mustard", amount: 2, unit: "tsp" },
+      { name: "lemon juice", amount: 2, unit: "tsp" },
+      { name: "black pepper", amount: 0.5, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional" },
+      { name: "broccoli florets", amount: 2, unit: "cups" },
+      { name: "medium zucchini, sliced", amount: 1, unit: "each" },
+      { name: "baby carrots or sliced carrots", amount: 1, unit: "cup" }
+    ],
+    steps: [
+      "Preheat the oven to 375°F (190°C) and line a baking sheet with parchment paper.",
+      "In a small bowl, mix olive oil, Dijon mustard, lemon juice, black pepper, and optional salt.",
+      "Place salmon on the sheet pan and brush the mixture evenly over the fillets.",
+      "Bake for 12 to 16 minutes, or until salmon flakes easily with a fork and reaches an internal temperature of about 145°F.",
+      "Meanwhile, steam broccoli, zucchini, and carrots until tender, about 6 to 10 minutes.",
+      "Serve salmon with steamed vegetables and lemon wedges if desired."
+    ],
+    equipment: ["Sheet pan", "Parchment paper", "Small bowl", "Steamer or pot with lid", "Cutting board", "Knife"],
+    antiInflammatoryBenefits: [
+      "Salmon provides omega-3 fats that support cholesterol and inflammation balance",
+      "Vegetables add fiber and minerals that support blood pressure and arterial health",
+      "Uses olive oil instead of butter or creamy sauces",
+      "[CCFB DIETITIAN REVIEW] Omega-3 fatty acids from fish help reduce triglycerides and inflammation"
+    ],
+    tips: "Look for wild-caught salmon when budget allows, or use canned salmon for a budget option."
   }
 ];
 
