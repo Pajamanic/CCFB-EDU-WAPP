@@ -312,8 +312,9 @@ export default function MedicallyTailoredSearch() {
                 </div>
               ) : filteredRecipes.length === 0 ? (
                 <Card className="p-6 text-center">
-                  <p className="text-muted-foreground">
-                    No recipes found matching your filters. Try removing the dietary preference filter.
+                  <Utensils className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
+                  <p className="text-muted-foreground" data-testid="text-no-recipes-message">
+                    No recipes match this combination yet. Try choosing a different condition or removing a dietary restriction.
                   </p>
                 </Card>
               ) : (
