@@ -425,6 +425,117 @@ export const recipesData: RecipeData[] = [
       "[CCFB DIETITIAN REVIEW] Omega-3 fatty acids from fish help reduce triglycerides and inflammation"
     ],
     tips: "Look for wild-caught salmon when budget allows, or use canned salmon for a budget option."
+  },
+
+  /* -------------------------------------------------------------------------
+     TURKEY AND VEGETABLE STUFFED PEPPERS
+     Lean ground turkey, vegetables, and tomatoes baked in bell peppers
+     [CCFB DIETITIAN REVIEW] - Medically tailored for weight & metabolic health
+     ------------------------------------------------------------------------- */
+  {
+    id: "wm-turkey-stuffed-peppers",
+    title: "Turkey and Vegetable Stuffed Peppers",
+    shortDescription: "Lean ground turkey, vegetables, and tomatoes baked in bell peppers for a filling high fiber meal that supports metabolic health.",
+    image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400",
+    prepTime: "20 min",
+    cookTime: "40 min",
+    servings: 4,
+    baseServings: 4,
+    mealType: "dinner",
+    budgetLevel: "moderate",
+    timeCategory: "batch-cooking",
+    dietaryTags: ["gluten-free", "dairy-free"],
+    tags: ["stuffed-peppers", "turkey", "high-protein", "high-fiber", "meal-prep"],
+    conditions: ["weight-metabolic", "diabetes", "heart-cholesterol"],
+    ingredients: [
+      { name: "large bell peppers", amount: 4, unit: "each" },
+      { name: "lean ground turkey (93% or leaner)", amount: 1, unit: "lb" },
+      { name: "olive oil", amount: 1, unit: "tbsp" },
+      { name: "small yellow onion, diced", amount: 1, unit: "each" },
+      { name: "garlic cloves, minced", amount: 2, unit: "each" },
+      { name: "medium zucchini, diced", amount: 1, unit: "each" },
+      { name: "medium carrot, grated", amount: 1, unit: "each" },
+      { name: "no salt added diced tomatoes", amount: 14.5, unit: "oz can" },
+      { name: "cooked brown rice or quinoa", amount: 0.5, unit: "cup", notes: "optional" },
+      { name: "dried Italian seasoning", amount: 1, unit: "tsp" },
+      { name: "black pepper", amount: 0.5, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional, to taste" },
+      { name: "shredded reduced fat cheese", amount: 4, unit: "tbsp", notes: "optional" }
+    ],
+    steps: [
+      "Preheat the oven to 375°F (190°C).",
+      "In a pan, heat olive oil over medium heat and sauté diced onion for 5 minutes.",
+      "Add garlic, then add lean turkey and cook 6 to 8 minutes, breaking apart as it browns.",
+      "Stir in zucchini, carrot, tomatoes, Italian seasoning, pepper, and optional salt. Simmer 8 to 10 minutes.",
+      "If using brown rice or quinoa, stir it into the filling.",
+      "Fill each bell pepper with the mixture and place in a baking dish. Cover with foil.",
+      "Bake for 25 to 30 minutes until peppers are tender.",
+      "Remove foil, top with a small amount of cheese if desired, and bake 5 minutes more."
+    ],
+    equipment: ["Large pan", "Baking dish", "Foil", "Cutting board", "Knife", "Can opener"],
+    antiInflammatoryBenefits: [
+      "Uses lean turkey instead of higher saturated fat meats",
+      "High fiber vegetables support glycemic control and fullness",
+      "Minimal added sodium, especially if optional cheese is limited",
+      "[CCFB DIETITIAN REVIEW] Protein and fiber combination helps maintain steady blood sugar and satiety"
+    ],
+    tips: "Make extra filling and freeze for quick weeknight stuffed peppers later."
+  },
+
+  /* -------------------------------------------------------------------------
+     WARM ROASTED VEGETABLE AND CHICKPEA SALAD WITH TAHINI LEMON DRESSING
+     Roasted vegetables with chickpeas and tahini dressing
+     [CCFB DIETITIAN REVIEW] - Medically tailored for weight & metabolic health
+     ------------------------------------------------------------------------- */
+  {
+    id: "wm-roasted-veg-chickpea-salad",
+    title: "Warm Roasted Vegetable and Chickpea Salad with Tahini Lemon Dressing",
+    shortDescription: "Roasted vegetables with chickpeas and tahini dressing create a satisfying high fiber bowl that supports metabolic health and healthy weight.",
+    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400",
+    prepTime: "15 min",
+    cookTime: "25 min",
+    servings: 4,
+    baseServings: 4,
+    mealType: "lunch",
+    budgetLevel: "budget-friendly",
+    timeCategory: "medium",
+    dietaryTags: ["vegetarian", "gluten-free", "dairy-free"],
+    tags: ["salad", "roasted-vegetables", "chickpeas", "high-fiber", "tahini"],
+    conditions: ["weight-metabolic", "diabetes", "heart-cholesterol", "inflammation-joint"],
+    ingredients: [
+      { name: "olive oil", amount: 1, unit: "tbsp" },
+      { name: "medium sweet potato, diced", amount: 1, unit: "each" },
+      { name: "medium red bell pepper, diced", amount: 1, unit: "each" },
+      { name: "medium zucchini, diced", amount: 1, unit: "each" },
+      { name: "small red onion, sliced", amount: 1, unit: "each" },
+      { name: "paprika", amount: 0.5, unit: "tsp" },
+      { name: "black pepper", amount: 0.25, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional, to taste" },
+      { name: "low sodium chickpeas, rinsed and drained", amount: 15, unit: "oz can" },
+      { name: "chopped kale or spinach", amount: 2, unit: "cups" },
+      { name: "tahini", amount: 2, unit: "tbsp" },
+      { name: "lemon juice", amount: 2, unit: "tbsp" },
+      { name: "water", amount: 1, unit: "tbsp" },
+      { name: "garlic powder", amount: 0.5, unit: "tsp" },
+      { name: "black pepper for dressing", amount: 0.25, unit: "tsp" },
+      { name: "salt for dressing", amount: 0.125, unit: "tsp", notes: "optional" }
+    ],
+    steps: [
+      "Preheat the oven to 400°F (200°C).",
+      "Toss sweet potato, bell pepper, zucchini, and onion with olive oil, paprika, pepper, and optional salt. Spread evenly on a baking sheet.",
+      "Roast for 20 to 25 minutes, stirring halfway through, until vegetables are tender and lightly browned.",
+      "In a small bowl, whisk tahini, lemon juice, water, garlic powder, pepper, and optional salt until smooth. Thin with additional water if needed.",
+      "Place kale or spinach in a large bowl and add chickpeas.",
+      "Add warm roasted vegetables and drizzle with dressing. Toss gently."
+    ],
+    equipment: ["Sheet pan", "Large bowl", "Small bowl", "Cutting board", "Knife", "Can opener"],
+    antiInflammatoryBenefits: [
+      "Uses tahini and olive oil instead of creamy dressings",
+      "Chickpeas and vegetables provide fiber, minerals, and slow digesting carbohydrates",
+      "Supports metabolic regulation and healthy fullness with minimal sodium",
+      "[CCFB DIETITIAN REVIEW] High fiber meals help control appetite and support healthy weight management"
+    ],
+    tips: "Prep vegetables ahead of time and store in the fridge for quick assembly."
   }
 ];
 
