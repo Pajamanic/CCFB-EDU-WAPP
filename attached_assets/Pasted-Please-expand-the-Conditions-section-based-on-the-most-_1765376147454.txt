@@ -1,0 +1,56 @@
+Please expand the Conditions section based on the most common diet related chronic diseases in Chester County, Pennsylvania.
+
+Right now, we have pages for Type 2 Diabetes and High Blood Pressure. Keep those, and add three more condition categories using the same layout/template pattern:
+
+Heart & Cholesterol (Heart disease / high cholesterol)
+
+Weight & Metabolic Health (Overweight, obesity, metabolic syndrome)
+
+Inflammation & Joint Pain (Anti inflammatory patterns, Mediterranean style diet)
+
+A. Conditions hub page
+• On the main Conditions hub, add cards for all five conditions:
+– Type 2 Diabetes & Prediabetes
+– High Blood Pressure
+– Heart & Cholesterol
+– Weight & Metabolic Health
+– Inflammation & Joint Pain
+• Each card should have:
+– A short, plain language description (1–2 sentences) about how food is connected to that condition.
+– A button like “Learn how to eat for this condition” that links to the condition’s detail page.
+
+B. Condition detail pages
+For Heart & Cholesterol, Weight & Metabolic Health, and Inflammation & Joint Pain, create new detail pages using the same structure as the existing Diabetes / High Blood Pressure pages.
+
+Each condition page should include the following sections with simple placeholder content:
+
+“What this condition is and how food affects it”
+• 1–2 short paragraphs in very simple, low literacy friendly language.
+
+“Foods to choose more often”
+• 3–6 key food groups as short cards or bullets, for example:
+– Heart & Cholesterol: high fiber foods, fruits and vegetables, whole grains, beans, unsalted nuts, fish with healthy fats.
+– Weight & Metabolic Health: high fiber foods, non starchy vegetables, lean proteins, water instead of sugary drinks.
+– Inflammation & Joint Pain: Mediterranean style pattern, olive oil, fatty fish, fruits, vegetables, whole grains, beans.
+
+“Foods to limit”
+• 3–6 simple categories (sugary drinks, fried foods, salty packaged foods, processed meats, high saturated fat foods, etc.).
+
+“Sample plate or daily pattern”
+• A simple example of a plate or day of eating that fits the condition, written in plain language.
+
+“Quick check or mini quiz”
+• A small interactive section similar to the Diabetes / High Blood Pressure pages, such as:
+– A short true/false or multiple choice quiz
+– Or a basic “tap to mark this food as ‘better choice’ or ‘limit’” interaction
+• Use placeholder questions and label all educational text as “Placeholder – to be reviewed by dietitians” in comments.
+
+C. Consistency and reuse
+• Reuse the same layout components (headings, sections, interactive block) across all condition pages so the pattern is consistent.
+• Add brief comments in the code for each new condition page that explain where CCFB dietitians can later edit:
+– The list of “foods to choose more often”
+– The list of “foods to limit”
+– The sample plate / day
+– The quiz questions and answers
+
+Do not change the global styling or navigation, other than adding these new condition cards and routes to the existing Conditions hub.

@@ -18,7 +18,8 @@ import {
   Cookie,
   Activity,
   ArrowRight,
-  Droplet
+  Droplet,
+  Scale
 } from "lucide-react";
 import AccordionFAQ from "@/components/AccordionFAQ";
 
@@ -51,6 +52,30 @@ const healthConditions = [
     icon: Activity,
     color: "bg-red-500",
     href: "/conditions/high-blood-pressure",
+  },
+  {
+    id: "heart-cholesterol",
+    title: "Heart & Cholesterol",
+    description: "Heart-healthy foods that can help lower cholesterol and protect your heart.",
+    icon: Heart,
+    color: "bg-pink-500",
+    href: "/conditions/heart-cholesterol",
+  },
+  {
+    id: "weight-metabolic",
+    title: "Weight & Metabolic Health",
+    description: "Filling, nutritious foods to help maintain a healthy weight.",
+    icon: Scale,
+    color: "bg-orange-500",
+    href: "/conditions/weight-metabolic",
+  },
+  {
+    id: "inflammation-joint-pain",
+    title: "Inflammation & Joint Pain",
+    description: "Anti-inflammatory foods that may help reduce joint pain and stiffness.",
+    icon: Leaf,
+    color: "bg-green-500",
+    href: "/conditions/inflammation-joint-pain",
   },
 ];
 
@@ -322,9 +347,6 @@ export default function Learn() {
             })}
           </div>
 
-          <p className="text-sm text-muted-foreground mt-4 text-center">
-            More condition guides coming soon: Heart Disease, Arthritis
-          </p>
         </section>
 
         {/* =====================================================================

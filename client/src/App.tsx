@@ -12,6 +12,9 @@ import Learn from "@/pages/Learn";
 import Conditions from "@/pages/Conditions";
 import Diabetes from "@/pages/conditions/Diabetes";
 import HighBloodPressure from "@/pages/conditions/HighBloodPressure";
+import HeartCholesterol from "@/pages/conditions/HeartCholesterol";
+import WeightMetabolic from "@/pages/conditions/WeightMetabolic";
+import InflammationJointPain from "@/pages/conditions/InflammationJointPain";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -24,6 +27,9 @@ function Router() {
       <Route path="/conditions" component={Conditions} />
       <Route path="/conditions/diabetes" component={Diabetes} />
       <Route path="/conditions/high-blood-pressure" component={HighBloodPressure} />
+      <Route path="/conditions/heart-cholesterol" component={HeartCholesterol} />
+      <Route path="/conditions/weight-metabolic" component={WeightMetabolic} />
+      <Route path="/conditions/inflammation-joint-pain" component={InflammationJointPain} />
       <Route component={NotFound} />
     </Switch>
   );
