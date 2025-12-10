@@ -397,7 +397,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "medium",
     dietaryTags: ["gluten-free", "dairy-free"],
     tags: ["salmon", "fish", "omega-3", "heart-healthy", "sheet-pan"],
-    conditions: ["heart-cholesterol", "high-blood-pressure", "inflammation-joint"],
+    conditions: ["heart-cholesterol", "high-blood-pressure", "inflammation-joint-pain"],
     ingredients: [
       { name: "salmon fillets", amount: 1.5, unit: "lb" },
       { name: "olive oil", amount: 1, unit: "tbsp" },
@@ -501,7 +501,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "medium",
     dietaryTags: ["vegetarian", "gluten-free", "dairy-free"],
     tags: ["salad", "roasted-vegetables", "chickpeas", "high-fiber", "tahini"],
-    conditions: ["weight-metabolic", "diabetes", "heart-cholesterol", "inflammation-joint"],
+    conditions: ["weight-metabolic", "diabetes", "heart-cholesterol", "inflammation-joint-pain"],
     ingredients: [
       { name: "olive oil", amount: 1, unit: "tbsp" },
       { name: "medium sweet potato, diced", amount: 1, unit: "each" },
@@ -536,6 +536,118 @@ export const recipesData: RecipeData[] = [
       "[CCFB DIETITIAN REVIEW] High fiber meals help control appetite and support healthy weight management"
     ],
     tips: "Prep vegetables ahead of time and store in the fridge for quick assembly."
+  },
+
+  /* -------------------------------------------------------------------------
+     MEDITERRANEAN FARRO BOWL WITH ROASTED VEGETABLES & LEMON OLIVE OIL DRIZZLE
+     Roasted vegetables over farro with lemon and olive oil
+     [CCFB DIETITIAN REVIEW] - Medically tailored for inflammation balance
+     ------------------------------------------------------------------------- */
+  {
+    id: "anti-mediterranean-farro-bowl",
+    title: "Mediterranean Farro Bowl with Roasted Vegetables & Lemon Olive Oil Drizzle",
+    shortDescription: "Roasted vegetables over farro with lemon and olive oil for a Mediterranean style meal that supports inflammation balance and heart health.",
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
+    prepTime: "15 min",
+    cookTime: "35 min",
+    servings: 4,
+    baseServings: 4,
+    mealType: "lunch",
+    budgetLevel: "moderate",
+    timeCategory: "batch-cooking",
+    dietaryTags: ["vegetarian", "dairy-free"],
+    tags: ["farro", "mediterranean", "roasted-vegetables", "anti-inflammatory", "grain-bowl"],
+    conditions: ["inflammation-joint-pain", "heart-cholesterol", "weight-metabolic", "high-blood-pressure"],
+    ingredients: [
+      { name: "dry farro (or brown rice)", amount: 1, unit: "cup" },
+      { name: "medium eggplant, diced", amount: 1, unit: "each" },
+      { name: "medium zucchini, diced", amount: 1, unit: "each" },
+      { name: "medium bell pepper, diced", amount: 1, unit: "each" },
+      { name: "small red onion, sliced", amount: 1, unit: "each" },
+      { name: "olive oil for roasting", amount: 2, unit: "tbsp" },
+      { name: "dried thyme", amount: 0.5, unit: "tsp" },
+      { name: "dried oregano", amount: 0.5, unit: "tsp" },
+      { name: "black pepper", amount: 0.25, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional, to taste" },
+      { name: "olive oil for drizzle", amount: 2, unit: "tbsp" },
+      { name: "lemon juice", amount: 2, unit: "tbsp" },
+      { name: "Dijon mustard", amount: 0.5, unit: "tsp" },
+      { name: "garlic powder", amount: 0.5, unit: "tsp" },
+      { name: "dried oregano for drizzle", amount: 0.25, unit: "tsp" },
+      { name: "salt for drizzle", amount: 0.125, unit: "tsp", notes: "optional" },
+      { name: "crumbled feta or toasted nuts", amount: 4, unit: "tbsp", notes: "optional" }
+    ],
+    steps: [
+      "Cook farro according to package directions and let cool slightly.",
+      "Preheat oven to 400°F (200°C).",
+      "Toss eggplant, zucchini, bell pepper, and onion with olive oil, thyme, oregano, pepper, and optional salt, then roast 25 to 30 minutes.",
+      "Whisk olive oil, lemon juice, Dijon, garlic powder, oregano, and optional salt to make dressing.",
+      "Divide farro into bowls, add roasted vegetables, and drizzle with dressing.",
+      "Use small amounts of feta or nuts if desired."
+    ],
+    equipment: ["Sheet pan", "Medium pot", "Small bowl", "Cutting board", "Knife"],
+    antiInflammatoryBenefits: [
+      "Mediterranean style pattern rich in olive oil, vegetables, and whole grains",
+      "Herbs and lemon provide flavor without sodium",
+      "High fiber supports glycemic and lipid regulation",
+      "[CCFB DIETITIAN REVIEW] Mediterranean eating patterns are associated with reduced inflammation markers"
+    ],
+    tips: "Farro can be cooked ahead and stored in the fridge for up to 5 days."
+  },
+
+  /* -------------------------------------------------------------------------
+     TURMERIC GINGER LENTIL SOUP WITH SPINACH
+     A warming lentil soup with turmeric, ginger, vegetables, and leafy greens
+     [CCFB DIETITIAN REVIEW] - Medically tailored for inflammation balance
+     ------------------------------------------------------------------------- */
+  {
+    id: "anti-turmeric-ginger-lentil-soup",
+    title: "Turmeric Ginger Lentil Soup with Spinach",
+    shortDescription: "A warming lentil soup with turmeric, ginger, vegetables, and leafy greens that supports inflammatory balance and cardiovascular health.",
+    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400",
+    prepTime: "10 min",
+    cookTime: "25 min",
+    servings: 4,
+    baseServings: 4,
+    mealType: "dinner",
+    budgetLevel: "budget-friendly",
+    timeCategory: "medium",
+    dietaryTags: ["vegetarian", "gluten-free", "dairy-free"],
+    tags: ["soup", "lentils", "turmeric", "ginger", "anti-inflammatory", "one-pot"],
+    conditions: ["inflammation-joint-pain", "heart-cholesterol", "high-blood-pressure", "diabetes", "weight-metabolic"],
+    ingredients: [
+      { name: "olive oil", amount: 1, unit: "tbsp" },
+      { name: "small yellow onion, diced", amount: 1, unit: "each" },
+      { name: "medium carrots, diced", amount: 2, unit: "each" },
+      { name: "celery stalks, diced", amount: 2, unit: "each" },
+      { name: "garlic cloves, minced", amount: 2, unit: "each" },
+      { name: "ground turmeric", amount: 1, unit: "tsp" },
+      { name: "ground ginger", amount: 0.5, unit: "tsp" },
+      { name: "cumin", amount: 0.5, unit: "tsp", notes: "optional" },
+      { name: "red lentils, rinsed", amount: 1, unit: "cup" },
+      { name: "low sodium vegetable broth", amount: 4, unit: "cups" },
+      { name: "no salt added diced tomatoes", amount: 14.5, unit: "oz can" },
+      { name: "fresh spinach, chopped", amount: 2, unit: "cups" },
+      { name: "black pepper", amount: 0.25, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional" }
+    ],
+    steps: [
+      "Heat olive oil in a large pot over medium heat.",
+      "Add onion, carrots, and celery; sauté 6 minutes.",
+      "Add garlic, turmeric, ginger, and cumin; cook 1 minute.",
+      "Stir in lentils, broth, tomatoes, and pepper; bring to a boil.",
+      "Reduce heat, cover, and simmer 15 to 18 minutes.",
+      "Stir in spinach and cook 2 to 3 minutes.",
+      "Taste and add salt only if needed."
+    ],
+    equipment: ["Large pot with lid", "Cutting board", "Knife", "Can opener"],
+    antiInflammatoryBenefits: [
+      "Turmeric and ginger provide anti-inflammatory phytonutrients",
+      "Lentils and leafy greens supply fiber, minerals, and slow digesting carbohydrates",
+      "Low sodium and low saturated fat support inflammation control",
+      "[CCFB DIETITIAN REVIEW] Turmeric contains curcumin which has been studied for anti-inflammatory properties"
+    ],
+    tips: "Add a squeeze of lemon juice before serving to brighten flavors and help absorb turmeric."
   }
 ];
 
