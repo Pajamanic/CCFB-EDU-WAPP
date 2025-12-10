@@ -121,7 +121,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "quick",
     dietaryTags: ["vegetarian", "vegan", "gluten-free"],
     tags: ["vegetables", "quick", "colorful", "heart-healthy"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Low-carb vegetables, low sodium
+    conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic", "inflammation-joint-pain"],  // Low-carb vegetables, low sodium, heart-healthy, filling, anti-inflammatory
     ingredients: [
       { name: "broccoli florets", amount: "2", unit: "cups", notes: "fresh or frozen" },
       { name: "red bell pepper", amount: "1", unit: "medium", notes: "sliced" },
@@ -169,7 +169,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "quick",
     dietaryTags: ["vegetarian", "gluten-free"],
     tags: ["breakfast", "berries", "heart-healthy", "fiber"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Fiber-rich, potassium from berries
+    conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic"],  // Fiber-rich, potassium from berries, heart-healthy, filling
     ingredients: [
       { name: "old-fashioned oats", amount: "1", unit: "cup" },
       { name: "water or milk", amount: "2", unit: "cups" },
@@ -214,7 +214,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "quick",
     dietaryTags: ["gluten-free"],
     tags: ["fish", "omega-3", "protein", "heart-healthy"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Omega-3s, lean protein, low carb
+    conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol", "inflammation-joint-pain"],  // Omega-3s, lean protein, low carb, heart-healthy, anti-inflammatory
     ingredients: [
       { name: "salmon fillets", amount: "2", unit: "pieces", notes: "about 6 oz each" },
       { name: "mixed leafy greens", amount: "4", unit: "cups" },
@@ -260,7 +260,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "batch-cooking",
     dietaryTags: ["vegetarian", "vegan", "gluten-free"],
     tags: ["soup", "legumes", "batch-cooking", "fiber"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Fiber-rich legumes, low sodium if using low-sodium broth
+    conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic", "inflammation-joint-pain"],  // Fiber-rich legumes, low sodium if using low-sodium broth, heart-healthy, filling, anti-inflammatory (turmeric)
     ingredients: [
       { name: "chickpeas", amount: "2", unit: "cans", notes: "drained and rinsed" },
       { name: "diced tomatoes", amount: "1", unit: "can" },
@@ -309,7 +309,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "no-cook",
     dietaryTags: ["vegetarian", "gluten-free"],
     tags: ["snack", "no-cook", "portable", "fiber"],
-    conditions: ["high-blood-pressure"],  // Potassium from banana, healthy fats
+    conditions: ["high-blood-pressure", "heart-cholesterol", "inflammation-joint-pain"],  // Potassium from banana, healthy fats, omega-3 from walnuts
     ingredients: [
       { name: "ripe banana", amount: "1", unit: "large", notes: "mashed" },
       { name: "old-fashioned oats", amount: "1", unit: "cup" },
@@ -355,7 +355,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "batch-cooking",
     dietaryTags: ["vegetarian", "gluten-free"],
     tags: ["grain-bowl", "mediterranean", "protein", "heart-healthy"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Whole grains, vegetables, healthy fats
+    conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic", "inflammation-joint-pain"],  // Whole grains, vegetables, healthy fats - Mediterranean style
     ingredients: [
       { name: "quinoa", amount: "1", unit: "cup", notes: "rinsed" },
       { name: "water", amount: "2", unit: "cups" },
@@ -404,7 +404,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "medium",
     dietaryTags: ["vegetarian", "vegan"],
     tags: ["tacos", "legumes", "fiber", "colorful"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Fiber from beans, potassium from sweet potatoes
+    conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol", "weight-metabolic", "inflammation-joint-pain"],  // Fiber from beans, potassium from sweet potatoes, anti-inflammatory
     ingredients: [
       { name: "sweet potatoes", amount: "2", unit: "medium", notes: "cubed" },
       { name: "black beans", amount: "1", unit: "can", notes: "drained and rinsed" },
@@ -453,7 +453,7 @@ export const recipesData: RecipeData[] = [
     timeCategory: "no-cook",
     dietaryTags: ["vegetarian", "vegan", "gluten-free"],
     tags: ["smoothie", "breakfast", "greens", "quick"],
-    conditions: ["diabetes", "high-blood-pressure"],  // Leafy greens, berries, no added sugar
+    conditions: ["diabetes", "high-blood-pressure", "weight-metabolic", "inflammation-joint-pain"],  // Leafy greens, berries, no added sugar, anti-inflammatory
     ingredients: [
       { name: "spinach", amount: "1", unit: "cup" },
       { name: "frozen banana", amount: "1", unit: "medium" },

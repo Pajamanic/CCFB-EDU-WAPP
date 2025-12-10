@@ -15,6 +15,7 @@ import HighBloodPressure from "@/pages/conditions/HighBloodPressure";
 import HeartCholesterol from "@/pages/conditions/HeartCholesterol";
 import WeightMetabolic from "@/pages/conditions/WeightMetabolic";
 import InflammationJointPain from "@/pages/conditions/InflammationJointPain";
+import MedicallyTailoredSearch from "@/pages/MedicallyTailoredSearch";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/recipes" component={Recipes} />
       <Route path="/recipes/:id" component={RecipeDetailPage} />
+      <Route path="/medically-tailored" component={MedicallyTailoredSearch} />
       <Route path="/learn" component={Learn} />
       <Route path="/conditions" component={Conditions} />
       <Route path="/conditions/diabetes" component={Diabetes} />

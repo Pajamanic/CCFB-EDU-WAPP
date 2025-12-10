@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Search, SlidersHorizontal, X, ChevronDown, Loader2 } from "lucide-react";
+import { Search, SlidersHorizontal, X, ChevronDown, Loader2, Heart, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +18,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { Card } from "@/components/ui/card";
 import RecipeCard from "@/components/RecipeCard";
 import type { Recipe } from "@shared/schema";
 
@@ -193,6 +194,28 @@ export default function Recipes() {
         <h1 className="text-3xl font-bold text-foreground mb-6">
           Healthy Recipes
         </h1>
+
+        {/* Medically Tailored Search Link */}
+        <Card 
+          className="mb-6 p-4 cursor-pointer hover-elevate bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border-green-200 dark:border-green-800"
+          onClick={() => setLocation("/medically-tailored")}
+          data-testid="card-medically-tailored-link"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center shrink-0">
+                <Heart className="h-5 w-5 text-green-600" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Find Foods for Your Health Condition</h3>
+                <p className="text-sm text-muted-foreground">
+                  Get personalized food recommendations and recipes
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0" />
+          </div>
+        </Card>
 
         <div className="flex gap-2 mb-4">
           <div className="relative flex-1">
