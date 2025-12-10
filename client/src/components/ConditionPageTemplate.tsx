@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Check, X, ThumbsUp, ThumbsDown, RefreshCw, ChevronRight } from "lucide-react";
+import { ArrowLeft, Check, X, ThumbsUp, ThumbsDown, RefreshCw, ChevronRight, Printer } from "lucide-react";
 import { LucideIcon } from "lucide-react";
+import type { Recipe } from "@shared/schema";
 
 /*
   =====================================================================
@@ -353,10 +355,24 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
   const [, setLocation] = useLocation();
   const Icon = data.icon;
 
+  // Fetch all recipes and filter by condition for print
+  const { data: allRecipes } = useQuery<Recipe[]>({
+    queryKey: ['/api/recipes'],
+  });
+
+  // Filter recipes that match this condition and get up to 2 for printing
+  const sampleRecipes = (allRecipes || [])
+    .filter(recipe => recipe.conditions && recipe.conditions.includes(data.id))
+    .slice(0, 2);
+
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
-    <div className="pb-20 md:pb-8">
-      {/* Header */}
-      <div className={`${data.color} py-8 px-4`}>
+    <div className="pb-20 md:pb-8 print-container">
+      {/* Header - screen version */}
+      <div className={`${data.color} py-8 px-4 no-print`}>
         <div className="max-w-4xl mx-auto">
           <Button
             variant="ghost"
@@ -368,15 +384,34 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
             <ArrowLeft className="h-4 w-4 mr-2" />
             All Conditions
           </Button>
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-xl bg-white/20 flex items-center justify-center">
-              <Icon className="h-9 w-9 text-white" />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-xl bg-white/20 flex items-center justify-center">
+                <Icon className="h-9 w-9 text-white" />
+              </div>
+              <h1 className="text-3xl md:text-4xl font-bold text-white">
+                {data.title}
+              </h1>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-white">
-              {data.title}
-            </h1>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white/90 hover:text-white hover:bg-white/10"
+              onClick={handlePrint}
+              data-testid="button-print-condition"
+            >
+              <Printer className="h-4 w-4 mr-2" />
+              Print Guide
+            </Button>
           </div>
         </div>
+      </div>
+
+      {/* Print-only header */}
+      <div className="hidden print:block mb-6" aria-hidden="true">
+        <h1 className="print-title text-3xl font-bold">
+          {data.title} — Condition Guide
+        </h1>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 md:px-6 py-6 space-y-10">
@@ -477,8 +512,8 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
           </Card>
         </section>
 
-        {/* Food Sorting Game */}
-        <section aria-labelledby="sorting-game-heading">
+        {/* Food Sorting Game - hidden in print */}
+        <section aria-labelledby="sorting-game-heading" className="sorting-game-section no-print">
           <h2 
             id="sorting-game-heading"
             className="text-2xl font-semibold text-foreground mb-2"
@@ -493,8 +528,8 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
           <FoodSortingGame data={data.sortingGame} />
         </section>
 
-        {/* Quiz Section */}
-        <section aria-labelledby="quiz-heading">
+        {/* Quiz Section - hidden in print */}
+        <section aria-labelledby="quiz-heading" className="quiz-section no-print">
           <h2 
             id="quiz-heading"
             className="text-2xl font-semibold text-foreground mb-2"
@@ -509,8 +544,8 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
           <Quiz data={data.quiz} />
         </section>
 
-        {/* Call to Action */}
-        <section className="text-center py-6">
+        {/* Call to Action - hidden in print */}
+        <section className="text-center py-6 no-print">
           <Card className="p-6 bg-primary/5 border-primary/20">
             <h3 className="text-xl font-semibold text-foreground mb-3">
               Find Recipes for {data.title}
@@ -527,6 +562,48 @@ export default function ConditionPageTemplate({ data }: ConditionPageTemplatePro
             </Button>
           </Card>
         </section>
+
+        {/* Print-only: Sample Recipes Section */}
+        {sampleRecipes.length > 0 && (
+          <section className="hidden print:block" aria-hidden="true">
+            <h2 className="print-section-title text-xl font-semibold mb-4">
+              Sample Recipes for {data.title}
+            </h2>
+            <div className="space-y-4">
+              {sampleRecipes.map((recipe) => (
+                <div key={recipe.id} className="recipe-print-card border p-4">
+                  <h3 className="font-semibold text-lg mb-2">{recipe.title}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Prep: {recipe.prepTime} {recipe.cookTime && `| Cook: ${recipe.cookTime}`} | Serves: {recipe.servings}
+                  </p>
+                  {recipe.benefits && (
+                    <p className="text-sm italic">{recipe.benefits}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Print-only: Bottom button for screen view */}
+        <div className="text-center mt-6 no-print">
+          <Button
+            variant="outline"
+            onClick={handlePrint}
+            className="flex items-center gap-2 mx-auto"
+            data-testid="button-print-condition-bottom"
+          >
+            <Printer className="h-4 w-4" />
+            Print This Condition Guide
+          </Button>
+        </div>
+
+        {/* Print footer - only visible when printing */}
+        <footer className="print-footer hidden" aria-label="Print footer">
+          <p>
+            Educational only — consult a healthcare provider for personal needs.
+          </p>
+        </footer>
       </div>
     </div>
   );

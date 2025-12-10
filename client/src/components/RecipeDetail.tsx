@@ -111,8 +111,9 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
   };
 
   return (
-    <article className="pb-20 md:pb-8">
-      <div className="relative">
+    <article className="pb-20 md:pb-8 print-container">
+      {/* Screen-only hero image section */}
+      <div className="relative no-print">
         <img
           src={recipe.image}
           alt={recipe.title}
@@ -323,7 +324,7 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
           </section>
 
           {recipe.tips && (
-            <Card className="p-4 bg-accent">
+            <Card className="p-4 bg-accent no-print">
               <h3 className="font-semibold text-foreground mb-1">
                 Helpful Tips
               </h3>
@@ -332,7 +333,42 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
               </p>
             </Card>
           )}
+
+          {/* Print-only: Tips section without card styling */}
+          {recipe.tips && (
+            <div className="hidden print:block mt-6" aria-hidden="true">
+              <h3 className="font-semibold text-foreground mb-1">
+                Helpful Tips
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {recipe.tips}
+              </p>
+            </div>
+          )}
+
+          {/* Print footer - only visible when printing */}
+          <footer className="print-footer hidden" aria-label="Print footer">
+            <p>
+              Educational only — consult a healthcare provider for personal needs.
+            </p>
+            <p className="mt-1">
+              Recipe prepared for {servings} serving{servings !== 1 ? 's' : ''}.
+            </p>
+          </footer>
         </Card>
+
+        {/* Print Recipe button - visible on screen below the card */}
+        <div className="mt-4 flex justify-center no-print">
+          <Button
+            variant="outline"
+            onClick={handlePrint}
+            className="flex items-center gap-2"
+            data-testid="button-print-recipe"
+          >
+            <Printer className="h-4 w-4" />
+            Print Recipe
+          </Button>
+        </div>
       </div>
     </article>
   );
