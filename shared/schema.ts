@@ -27,6 +27,7 @@ export const recipes = pgTable("recipes", {
   prepTime: text("prep_time").notNull(),
   cookTime: text("cook_time"),
   servings: integer("servings").notNull(),
+  baseServings: integer("base_servings").notNull().default(4), // Reference serving size for ingredient scaling
   tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
   mealType: text("meal_type"),
   budgetLevel: text("budget_level"),
@@ -35,6 +36,7 @@ export const recipes = pgTable("recipes", {
   isAntiInflammatory: boolean("is_anti_inflammatory").default(true),
   conditions: text("conditions").array().default(sql`'{}'::text[]`), // e.g., ["diabetes", "high-blood-pressure"]
   ingredients: text("ingredients").array().notNull().default(sql`'{}'::text[]`),
+  ingredientsStructured: jsonb("ingredients_structured"), // Structured data for scaling: [{name, amount, unit, notes}]
   instructions: text("instructions").array().notNull().default(sql`'{}'::text[]`),
   equipment: text("equipment").array().default(sql`'{}'::text[]`),
   benefits: text("benefits"),

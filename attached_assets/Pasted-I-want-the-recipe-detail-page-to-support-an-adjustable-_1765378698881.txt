@@ -1,0 +1,91 @@
+I want the recipe detail page to support an adjustable serving size that automatically scales ingredient amounts. The default servings should be 4, and users should be able to tap the servings number, type a new number, and see the ingredient list update.
+
+Please update the app as follows:
+
+1. Update recipe data structure
+• In the recipesData file (where the recipes array is defined), add a numeric field baseServings to each recipe object.
+• For now, set baseServings: 4 for the two recipes that are already in the file and for any placeholder recipes you keep.
+• Going forward, all recipes should include this field so the serving size scaling works consistently.
+
+Example shape:
+
+{
+  id: "diabetes_black_bean_chili",
+  title: "High Fiber Black Bean and Veggie Chili",
+  baseServings: 4,
+  // ... rest of fields
+}
+
+
+2. Add serving size control to the recipe detail page
+• Open the React component (or page) that renders a single recipe detail (the one that shows title, ingredients, steps, etc.).
+• Add a piece of state called something like servings, initialized to recipe.baseServings when the page loads.
+
+Example pattern (adapt to the existing code):
+
+const [servings, setServings] = useState(recipe.baseServings ?? 4);
+
+
+• Near the top of the recipe detail layout (under the title or near the ingredients heading), add a simple control like:
+
+A label: “Servings:”
+
+A small number input or text input where the user can type a whole number
+
+Requirements:
+• Default value = recipe.baseServings.
+• When the user changes the number, update servings state.
+• Guard against invalid values:
+
+If user clears the field or types something non numeric, do not crash.
+
+If value is less than 1, clamp it to 1.
+
+3. Scale ingredient amounts by servings
+• Wherever you render the ingredients list, do NOT show ingredient.amount directly anymore.
+• Instead, compute a scaled amount based on the ratio:
+
+const factor = servings / recipe.baseServings;
+const scaledAmount = ingredient.amount * factor;
+
+
+• Use this scaledAmount when displaying the ingredient quantity.
+• Format the number so it is readable:
+
+If scaledAmount is a whole number, show it without decimals.
+
+Otherwise, round to 1 decimal place for values ≥ 1 and 2 decimal places for values < 1.
+
+Example helper (adapt to your codebase):
+
+function formatAmount(value: number) {
+  if (Number.isNaN(value)) return "";
+  if (Math.abs(value - Math.round(value)) < 0.001) {
+    return Math.round(value).toString();
+  }
+  if (value >= 1) {
+    return value.toFixed(1);
+  }
+  return value.toFixed(2);
+}
+
+
+• Use formatAmount(scaledAmount) in the UI next to each ingredient’s unit and name.
+
+4. UI details
+• Make sure the servings input works well on mobile (tap friendly, clear label).
+• When the user changes the servings, only the ingredient amounts should change; steps, description, and anti inflammatory benefits stay the same.
+• Add a short comment in the recipe detail component explaining that:
+
+baseServings is the reference amount stored in the data
+
+the servings state controls scaling for the ingredient list
+
+5. Keep everything else the same
+• Do not change existing filtering logic (conditionTags, dietaryTags, etc.).
+• Do not change the overall layout or navigation.
+• Just add the new baseServings field and serving size control with ingredient scaling.
+
+After making these changes, please confirm that:
+• The recipes still render correctly with the default 4 servings.
+• Changing the servings value updates the ingredient amounts as expected without breaking the page.

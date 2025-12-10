@@ -1,7 +1,20 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { ArrowLeft, Clock, Users, Leaf, ChefHat, Printer, Share2 } from "lucide-react";
+
+/* -----------------------------------------------------------------------------
+   STRUCTURED INGREDIENT TYPE
+   Used for scaling calculations. Each ingredient has a numeric amount.
+   ----------------------------------------------------------------------------- */
+export interface StructuredIngredient {
+  name: string;
+  amount: number;
+  unit: string;
+  notes?: string;
+}
 
 export interface RecipeDetailData {
   id: string;
@@ -11,8 +24,10 @@ export interface RecipeDetailData {
   prepTime: string;
   cookTime?: string;
   servings: number;
+  baseServings: number;  // Reference serving size for ingredient scaling
   tags: string[];
   ingredients: string[];
+  ingredientsStructured?: StructuredIngredient[];  // Structured data for scaling
   instructions: string[];
   equipment: string[];
   benefits?: string;
@@ -25,7 +40,60 @@ interface RecipeDetailProps {
   onBack?: () => void;
 }
 
+/* -----------------------------------------------------------------------------
+   HELPER: Format a numeric amount for display
+   - Whole numbers shown without decimals (e.g., "2")
+   - Values >= 1 shown with 1 decimal place (e.g., "1.5")
+   - Values < 1 shown with 2 decimal places (e.g., "0.25")
+   ----------------------------------------------------------------------------- */
+function formatAmount(value: number): string {
+  if (Number.isNaN(value)) return "";
+  if (Math.abs(value - Math.round(value)) < 0.001) {
+    return Math.round(value).toString();
+  }
+  if (value >= 1) {
+    return value.toFixed(1);
+  }
+  return value.toFixed(2);
+}
+
+/* -----------------------------------------------------------------------------
+   SERVING SIZE SCALING
+   
+   - baseServings: The original serving size stored in the recipe data
+   - servings: The user-selected serving size (controlled by state)
+   - The ingredient amounts are scaled by the ratio: servings / baseServings
+   ----------------------------------------------------------------------------- */
+
 export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
+  // Initialize serving size to the recipe's base serving size
+  const [servings, setServings] = useState(recipe.baseServings ?? 4);
+
+  const handleServingsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === "") {
+      setServings(1); // Default to 1 if cleared
+      return;
+    }
+    const parsed = parseInt(value, 10);
+    if (!isNaN(parsed)) {
+      setServings(Math.max(1, parsed)); // Clamp to minimum of 1
+    }
+  };
+
+  // Calculate scaling factor for ingredients
+  const scaleFactor = servings / (recipe.baseServings ?? 4);
+
+  // Scale an ingredient amount and format for display
+  const scaleIngredient = (ingredient: StructuredIngredient): string => {
+    const scaledAmount = ingredient.amount * scaleFactor;
+    let result = `${formatAmount(scaledAmount)} ${ingredient.unit} ${ingredient.name}`;
+    if (ingredient.notes) {
+      result += `, ${ingredient.notes}`;
+    }
+    return result;
+  };
+
   const handlePrint = () => {
     window.print();
   };
@@ -101,9 +169,19 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
                 Cook: {recipe.cookTime}
               </span>
             )}
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-2">
               <Users className="h-4 w-4" />
-              {recipe.servings} servings
+              <label htmlFor="servings-input" className="sr-only">Servings</label>
+              <Input
+                id="servings-input"
+                type="number"
+                min="1"
+                value={servings}
+                onChange={handleServingsChange}
+                className="w-16 h-8 text-center font-medium"
+                data-testid="input-servings"
+              />
+              <span>servings</span>
             </span>
           </div>
 
@@ -182,21 +260,49 @@ export default function RecipeDetail({ recipe, onBack }: RecipeDetailProps) {
           <section className="mb-6">
             <h2 className="text-xl font-semibold text-foreground mb-3">
               Ingredients
+              {servings !== (recipe.baseServings ?? 4) && (
+                <span className="text-sm font-normal text-muted-foreground ml-2">
+                  (adjusted for {servings} servings)
+                </span>
+              )}
             </h2>
             <ul className="space-y-3">
-              {recipe.ingredients.map((ingredient, index) => (
-                <li 
-                  key={index}
-                  className="flex items-start gap-3 text-lg"
-                >
-                  <input
-                    type="checkbox"
-                    className="mt-1.5 h-5 w-5 rounded border-input accent-primary"
-                    data-testid={`checkbox-ingredient-${index}`}
-                  />
-                  <span>{ingredient}</span>
-                </li>
-              ))}
+              {/* 
+                INGREDIENT SCALING:
+                If structured ingredient data is available, use it for accurate scaling.
+                Otherwise, fall back to the pre-formatted string ingredients.
+              */}
+              {recipe.ingredientsStructured && recipe.ingredientsStructured.length > 0 ? (
+                recipe.ingredientsStructured.map((ingredient, index) => (
+                  <li 
+                    key={index}
+                    className="flex items-start gap-3 text-lg"
+                  >
+                    <input
+                      type="checkbox"
+                      className="mt-1.5 h-5 w-5 rounded border-input accent-primary"
+                      data-testid={`checkbox-ingredient-${index}`}
+                    />
+                    <span data-testid={`text-ingredient-${index}`}>
+                      {scaleIngredient(ingredient)}
+                    </span>
+                  </li>
+                ))
+              ) : (
+                recipe.ingredients.map((ingredient, index) => (
+                  <li 
+                    key={index}
+                    className="flex items-start gap-3 text-lg"
+                  >
+                    <input
+                      type="checkbox"
+                      className="mt-1.5 h-5 w-5 rounded border-input accent-primary"
+                      data-testid={`checkbox-ingredient-${index}`}
+                    />
+                    <span data-testid={`text-ingredient-${index}`}>{ingredient}</span>
+                  </li>
+                ))
+              )}
             </ul>
           </section>
 

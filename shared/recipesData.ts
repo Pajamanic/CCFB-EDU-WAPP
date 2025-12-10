@@ -71,7 +71,7 @@
 
 export interface Ingredient {
   name: string;
-  amount: string;
+  amount: number;  // Numeric amount for scaling calculations
   unit: string;
   notes?: string;
 }
@@ -84,6 +84,7 @@ export interface RecipeData {
   prepTime: string;
   cookTime: string;
   servings: number;
+  baseServings: number;  // Reference serving size for ingredient scaling (default: 4)
   mealType: "breakfast" | "lunch" | "dinner" | "snack";
   budgetLevel: "budget-friendly" | "moderate";
   timeCategory: "quick" | "medium" | "batch-cooking" | "no-cook";
@@ -117,6 +118,7 @@ export const recipesData: RecipeData[] = [
     prepTime: "10 min",
     cookTime: "30 min",
     servings: 4,
+    baseServings: 4,
     mealType: "dinner",
     budgetLevel: "budget-friendly",
     timeCategory: "medium",
@@ -124,24 +126,24 @@ export const recipesData: RecipeData[] = [
     tags: ["chili", "beans", "fiber", "heart-healthy"],
     conditions: ["diabetes", "heart-cholesterol", "weight-metabolic"],
     ingredients: [
-      { name: "olive oil", amount: "1", unit: "tbsp" },
-      { name: "small yellow onion, diced", amount: "1", unit: "each" },
-      { name: "bell pepper, diced", amount: "1", unit: "each" },
-      { name: "garlic cloves, minced", amount: "2", unit: "each" },
-      { name: "black beans, canned, rinsed and drained", amount: "15", unit: "oz can" },
-      { name: "diced tomatoes, no salt added", amount: "14.5", unit: "oz can" },
-      { name: "frozen corn", amount: "1", unit: "cup" },
-      { name: "low sodium vegetable broth", amount: "1", unit: "cup" },
-      { name: "ground cumin", amount: "1", unit: "tsp" },
-      { name: "chili powder", amount: "1", unit: "tsp" },
-      { name: "smoked paprika", amount: "1/2", unit: "tsp" },
-      { name: "dried oregano", amount: "1/2", unit: "tsp" },
-      { name: "salt", amount: "1/4", unit: "tsp", notes: "optional, to taste" },
-      { name: "black pepper", amount: "1/4", unit: "tsp" },
-      { name: "lime, juiced", amount: "1/2", unit: "each" },
-      { name: "diced avocado", amount: "4", unit: "tbsp", notes: "optional, for serving" },
-      { name: "chopped cilantro", amount: "4", unit: "tbsp", notes: "optional, for serving" },
-      { name: "shredded reduced fat cheddar", amount: "4", unit: "tbsp", notes: "optional, for serving" }
+      { name: "olive oil", amount: 1, unit: "tbsp" },
+      { name: "small yellow onion, diced", amount: 1, unit: "each" },
+      { name: "bell pepper, diced", amount: 1, unit: "each" },
+      { name: "garlic cloves, minced", amount: 2, unit: "each" },
+      { name: "black beans, canned, rinsed and drained", amount: 15, unit: "oz can" },
+      { name: "diced tomatoes, no salt added", amount: 14.5, unit: "oz can" },
+      { name: "frozen corn", amount: 1, unit: "cup" },
+      { name: "low sodium vegetable broth", amount: 1, unit: "cup" },
+      { name: "ground cumin", amount: 1, unit: "tsp" },
+      { name: "chili powder", amount: 1, unit: "tsp" },
+      { name: "smoked paprika", amount: 0.5, unit: "tsp" },
+      { name: "dried oregano", amount: 0.5, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional, to taste" },
+      { name: "black pepper", amount: 0.25, unit: "tsp" },
+      { name: "lime, juiced", amount: 0.5, unit: "each" },
+      { name: "diced avocado", amount: 4, unit: "tbsp", notes: "optional, for serving" },
+      { name: "chopped cilantro", amount: 4, unit: "tbsp", notes: "optional, for serving" },
+      { name: "shredded reduced fat cheddar", amount: 4, unit: "tbsp", notes: "optional, for serving" }
     ],
     steps: [
       "Heat the olive oil in a medium pot over medium heat.",
@@ -175,6 +177,7 @@ export const recipesData: RecipeData[] = [
     prepTime: "15 min",
     cookTime: "25 min",
     servings: 4,
+    baseServings: 4,
     mealType: "dinner",
     budgetLevel: "moderate",
     timeCategory: "medium",
@@ -182,18 +185,18 @@ export const recipesData: RecipeData[] = [
     tags: ["chicken", "one-pan", "vegetables", "heart-healthy"],
     conditions: ["diabetes", "high-blood-pressure", "heart-cholesterol"],
     ingredients: [
-      { name: "boneless skinless chicken breasts", amount: "1", unit: "lb" },
-      { name: "olive oil", amount: "2", unit: "tbsp" },
-      { name: "lemon juice", amount: "2", unit: "tbsp" },
-      { name: "dried thyme", amount: "1", unit: "tsp" },
-      { name: "dried rosemary", amount: "1", unit: "tsp" },
-      { name: "garlic powder", amount: "1/2", unit: "tsp" },
-      { name: "black pepper", amount: "1/2", unit: "tsp" },
-      { name: "salt", amount: "1/4", unit: "tsp", notes: "optional, to taste" },
-      { name: "broccoli florets", amount: "2", unit: "cups" },
-      { name: "medium zucchini, sliced into half moons", amount: "1", unit: "each" },
-      { name: "medium carrot, sliced thin", amount: "1", unit: "each" },
-      { name: "red onion, cut into wedges", amount: "1/2", unit: "each" }
+      { name: "boneless skinless chicken breasts", amount: 1, unit: "lb" },
+      { name: "olive oil", amount: 2, unit: "tbsp" },
+      { name: "lemon juice", amount: 2, unit: "tbsp" },
+      { name: "dried thyme", amount: 1, unit: "tsp" },
+      { name: "dried rosemary", amount: 1, unit: "tsp" },
+      { name: "garlic powder", amount: 0.5, unit: "tsp" },
+      { name: "black pepper", amount: 0.5, unit: "tsp" },
+      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional, to taste" },
+      { name: "broccoli florets", amount: 2, unit: "cups" },
+      { name: "medium zucchini, sliced into half moons", amount: 1, unit: "each" },
+      { name: "medium carrot, sliced thin", amount: 1, unit: "each" },
+      { name: "red onion, cut into wedges", amount: 0.5, unit: "each" }
     ],
     steps: [
       "Preheat the oven to 400°F (200°C). Line a sheet pan with parchment paper if available.",

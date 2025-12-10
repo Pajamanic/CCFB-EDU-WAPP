@@ -5,12 +5,29 @@ import { insertRecipeSchema, insertResourceSchema } from "@shared/schema";
 import { recipesData, type Ingredient } from "@shared/recipesData";
 
 /* -----------------------------------------------------------------------------
+   HELPER: Format a numeric amount for display
+   - Whole numbers shown without decimals (e.g., "2")
+   - Values >= 1 shown with 1 decimal place (e.g., "1.5")
+   - Values < 1 shown with 2 decimal places (e.g., "0.25")
+   ----------------------------------------------------------------------------- */
+function formatAmount(value: number): string {
+  if (Number.isNaN(value)) return "";
+  if (Math.abs(value - Math.round(value)) < 0.001) {
+    return Math.round(value).toString();
+  }
+  if (value >= 1) {
+    return value.toFixed(1);
+  }
+  return value.toFixed(2);
+}
+
+/* -----------------------------------------------------------------------------
    HELPER: Format structured ingredient to display string
-   Converts { name: "broccoli", amount: "2", unit: "cups", notes: "fresh" }
+   Converts { name: "broccoli", amount: 2, unit: "cups", notes: "fresh" }
    to "2 cups broccoli, fresh"
    ----------------------------------------------------------------------------- */
 function formatIngredient(ingredient: Ingredient): string {
-  let result = `${ingredient.amount} ${ingredient.unit} ${ingredient.name}`;
+  let result = `${formatAmount(ingredient.amount)} ${ingredient.unit} ${ingredient.name}`;
   if (ingredient.notes) {
     result += `, ${ingredient.notes}`;
   }
@@ -142,6 +159,7 @@ export async function registerRoutes(
           prepTime: recipe.prepTime,
           cookTime: recipe.cookTime,
           servings: recipe.servings,
+          baseServings: recipe.baseServings,
           tags: recipe.tags,
           mealType: recipe.mealType,
           budgetLevel: recipe.budgetLevel,
@@ -150,6 +168,7 @@ export async function registerRoutes(
           isAntiInflammatory: true,
           conditions: recipe.conditions,
           ingredients: recipe.ingredients.map(formatIngredient),
+          ingredientsStructured: recipe.ingredients, // Store structured data for scaling
           instructions: recipe.steps,
           equipment: recipe.equipment,
           benefits: recipe.antiInflammatoryBenefits.join(" "),
