@@ -8,11 +8,11 @@ interface FoodItem {
 }
 
 const antiInflammatoryFoods: FoodItem[] = [
-  { name: "Leafy Greens", benefit: "Rich in antioxidants", color: "bg-green-100 dark:bg-green-900/30" },
-  { name: "Berries", benefit: "High in vitamin C", color: "bg-purple-100 dark:bg-purple-900/30" },
+  { name: "Leafy Greens", benefit: "Support heart and eye health with fiber and antioxidants.", color: "bg-green-100 dark:bg-green-900/30" },
+  { name: "Berries", benefit: "Support brain health and memory with natural antioxidants.", color: "bg-purple-100 dark:bg-purple-900/30" },
   { name: "Fatty Fish", benefit: "Omega-3 fatty acids", color: "bg-blue-100 dark:bg-blue-900/30" },
   { name: "Olive Oil", benefit: "Healthy fats", color: "bg-yellow-100 dark:bg-yellow-900/30" },
-  { name: "Nuts & Seeds", benefit: "Protein & fiber", color: "bg-amber-100 dark:bg-amber-900/30" },
+  { name: "Nuts & Seeds", benefit: "Provide healthy fats that support heart health.", color: "bg-amber-100 dark:bg-amber-900/30" },
   { name: "Turmeric", benefit: "Natural anti-inflammatory", color: "bg-orange-100 dark:bg-orange-900/30" },
 ];
 
