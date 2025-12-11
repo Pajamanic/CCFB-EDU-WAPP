@@ -26,6 +26,7 @@ export const recipes = pgTable("recipes", {
   image: text("image"),
   prepTime: text("prep_time").notNull(),
   cookTime: text("cook_time"),
+  totalTime: text("total_time"),
   servings: integer("servings").notNull(),
   baseServings: integer("base_servings").notNull().default(4), // Reference serving size for ingredient scaling
   tags: text("tags").array().notNull().default(sql`'{}'::text[]`),

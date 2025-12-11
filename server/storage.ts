@@ -156,7 +156,37 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createRecipeWithId(recipe: InsertRecipe & { id: string }): Promise<Recipe> {
-    const [newRecipe] = await db.insert(recipes).values(recipe).returning();
+    // Upsert: insert new recipe or update if it already exists
+    const [newRecipe] = await db.insert(recipes)
+      .values(recipe)
+      .onConflictDoUpdate({
+        target: recipes.id,
+        set: {
+          title: recipe.title,
+          shortDescription: recipe.shortDescription,
+          image: recipe.image,
+          prepTime: recipe.prepTime,
+          cookTime: recipe.cookTime,
+          totalTime: recipe.totalTime,
+          servings: recipe.servings,
+          baseServings: recipe.baseServings,
+          tags: recipe.tags,
+          mealType: recipe.mealType,
+          budgetLevel: recipe.budgetLevel,
+          dietaryTags: recipe.dietaryTags,
+          timeCategory: recipe.timeCategory,
+          isAntiInflammatory: recipe.isAntiInflammatory,
+          conditions: recipe.conditions,
+          ingredients: recipe.ingredients,
+          ingredientsStructured: recipe.ingredientsStructured,
+          instructions: recipe.instructions,
+          equipment: recipe.equipment,
+          benefits: recipe.benefits,
+          antiInflammatoryBenefits: recipe.antiInflammatoryBenefits,
+          tips: recipe.tips,
+        }
+      })
+      .returning();
     return newRecipe;
   }
 

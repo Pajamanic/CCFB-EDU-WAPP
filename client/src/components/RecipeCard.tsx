@@ -7,7 +7,7 @@ export interface Recipe {
   title: string;
   shortDescription?: string;
   image: string;
-  prepTime: string;
+  time: string;  // Total time to display on card (prep + cook)
   servings: number;
   tags: string[];
   isAntiInflammatory?: boolean;
@@ -52,7 +52,7 @@ export default function RecipeCard({ recipe, onClick }: RecipeCardProps) {
         <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
           <span className="flex items-center gap-1">
             <Clock className="h-4 w-4" />
-            {recipe.prepTime}
+            {recipe.time}
           </span>
           <span className="flex items-center gap-1">
             <Users className="h-4 w-4" />

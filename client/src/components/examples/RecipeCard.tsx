@@ -7,7 +7,7 @@ export default function RecipeCardExample() {
     id: "1",
     title: "Mediterranean Grain Bowl",
     image: grainBowl,
-    prepTime: "25 min",
+    time: "25 min",
     servings: 4,
     tags: ["Budget-Friendly", "High Fiber", "Vegetarian"],
     isAntiInflammatory: true,

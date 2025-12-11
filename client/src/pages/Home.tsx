@@ -12,7 +12,7 @@ function toRecipe(r: RecipeData): Recipe {
     title: r.title,
     shortDescription: r.shortDescription,
     image: r.image,
-    prepTime: r.prepTime,
+    time: r.totalTime || r.prepTime,
     servings: r.servings,
     tags: r.tags,
     isAntiInflammatory: r.antiInflammatoryBenefits && r.antiInflammatoryBenefits.length > 0,

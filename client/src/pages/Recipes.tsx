@@ -322,7 +322,7 @@ export default function Recipes() {
                       id: recipe.id,
                       title: recipe.title,
                       image: recipe.image || "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400",
-                      prepTime: recipe.prepTime,
+                      time: recipe.totalTime || recipe.prepTime,
                       servings: recipe.servings,
                       tags: recipe.tags || [],
                       isAntiInflammatory: recipe.isAntiInflammatory || false,

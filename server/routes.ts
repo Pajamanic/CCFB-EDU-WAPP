@@ -159,6 +159,7 @@ export async function registerRoutes(
           image: recipe.image,
           prepTime: recipe.prepTime,
           cookTime: recipe.cookTime,
+          totalTime: recipe.totalTime,
           servings: recipe.servings,
           baseServings: recipe.baseServings,
           tags: recipe.tags,
