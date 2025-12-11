@@ -13,6 +13,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   CheckCircle2,
   AlertTriangle,
   ArrowRight,
@@ -220,63 +226,82 @@ export default function MedicallyTailoredSearch() {
         {selectedCondition && conditionData && (
           <div className="space-y-6">
             {/* =====================================================================
-                RECOMMENDED FOODS SECTION
+                FOOD GUIDANCE SECTIONS (COLLAPSIBLE)
                 [PLACEHOLDER - FOR RD REVIEW]
                 Food lists can be updated in: shared/conditionFoods.ts
                 ===================================================================== */}
-            <section>
-              <div className="flex items-center gap-2 mb-4">
-                <CheckCircle2 className="h-6 w-6 text-green-600" />
-                <h2 className="text-xl font-bold text-foreground" data-testid="heading-recommended-foods">
-                  Recommended Foods
-                </h2>
-              </div>
-              <p className="text-muted-foreground mb-4">
-                {conditionData.description}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {conditionData.recommendedFoods.map((food, index) => (
-                  <Card 
-                    key={index} 
-                    className="p-4 border-l-4 border-l-green-500 bg-green-50 dark:bg-green-950/20"
-                    data-testid={`card-recommended-food-${index}`}
-                  >
-                    <h4 className="font-medium text-foreground">{food.name}</h4>
-                    {food.notes && (
-                      <p className="text-sm text-muted-foreground mt-1">{food.notes}</p>
-                    )}
-                  </Card>
-                ))}
-              </div>
-            </section>
+            <Accordion type="multiple" className="space-y-3">
+              {/* Recommended Foods Accordion */}
+              <AccordionItem value="recommended-foods" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger 
+                  className="px-4 py-3 hover:no-underline bg-green-50 dark:bg-green-950/20"
+                  data-testid="accordion-recommended-foods"
+                >
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-green-600" />
+                    <span className="text-lg font-bold text-foreground" data-testid="heading-recommended-foods">
+                      Recommended Foods
+                    </span>
+                    <Badge variant="secondary" className="ml-2">
+                      {conditionData.recommendedFoods.length}
+                    </Badge>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="px-4 pb-4 pt-2">
+                  <p className="text-muted-foreground mb-4">
+                    {conditionData.description}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {conditionData.recommendedFoods.map((food, index) => (
+                      <Card 
+                        key={index} 
+                        className="p-4 border-l-4 border-l-green-500 bg-green-50 dark:bg-green-950/20"
+                        data-testid={`card-recommended-food-${index}`}
+                      >
+                        <h4 className="font-medium text-foreground">{food.name}</h4>
+                        {food.notes && (
+                          <p className="text-sm text-muted-foreground mt-1">{food.notes}</p>
+                        )}
+                      </Card>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
 
-            {/* =====================================================================
-                FOODS TO LIMIT SECTION
-                [PLACEHOLDER - FOR RD REVIEW]
-                Food lists can be updated in: shared/conditionFoods.ts
-                ===================================================================== */}
-            <section>
-              <div className="flex items-center gap-2 mb-4">
-                <AlertTriangle className="h-6 w-6 text-amber-600" />
-                <h2 className="text-xl font-bold text-foreground" data-testid="heading-foods-to-limit">
-                  Foods to Limit
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {conditionData.limitFoods.map((food, index) => (
-                  <Card 
-                    key={index} 
-                    className="p-4 border-l-4 border-l-amber-500 bg-amber-50 dark:bg-amber-950/20"
-                    data-testid={`card-limit-food-${index}`}
-                  >
-                    <h4 className="font-medium text-foreground">{food.name}</h4>
-                    {food.notes && (
-                      <p className="text-sm text-muted-foreground mt-1">{food.notes}</p>
-                    )}
-                  </Card>
-                ))}
-              </div>
-            </section>
+              {/* Foods to Limit Accordion */}
+              <AccordionItem value="foods-to-limit" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger 
+                  className="px-4 py-3 hover:no-underline bg-amber-50 dark:bg-amber-950/20"
+                  data-testid="accordion-foods-to-limit"
+                >
+                  <div className="flex items-center gap-2">
+                    <AlertTriangle className="h-5 w-5 text-amber-600" />
+                    <span className="text-lg font-bold text-foreground" data-testid="heading-foods-to-limit">
+                      Foods to Limit
+                    </span>
+                    <Badge variant="secondary" className="ml-2">
+                      {conditionData.limitFoods.length}
+                    </Badge>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="px-4 pb-4 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {conditionData.limitFoods.map((food, index) => (
+                      <Card 
+                        key={index} 
+                        className="p-4 border-l-4 border-l-amber-500 bg-amber-50 dark:bg-amber-950/20"
+                        data-testid={`card-limit-food-${index}`}
+                      >
+                        <h4 className="font-medium text-foreground">{food.name}</h4>
+                        {food.notes && (
+                          <p className="text-sm text-muted-foreground mt-1">{food.notes}</p>
+                        )}
+                      </Card>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
 
             {/* =====================================================================
                 RECIPE SUGGESTIONS SECTION
