@@ -151,6 +151,9 @@ export async function registerRoutes(
          - Steps become instructions
          - antiInflammatoryBenefits is stored as array
          ----------------------------------------------------------------------- */
+      // Clear existing recipes to remove any that are no longer in the data file
+      await storage.clearRecipes();
+      
       for (const recipe of recipesData) {
         const dbRecipe = {
           id: recipe.id, // Use the ID from the data file for consistent routing

@@ -1,0 +1,70 @@
+I want to replace one existing recipe with a plant-based alternative while keeping all existing tags, filters, routing, and condition associations intact.
+
+Recipe to remove or replace:
+
+“Baked Dijon Salmon with Lemon & Steamed Vegetables”
+
+New recipe to add in its place:
+Title: Lemon Dijon Tofu with Roasted Brussels Sprouts & Sweet Potatoes
+
+Please do the following in one pass:
+
+Remove the salmon recipe from the recipes data file or replace its content while keeping the same recipe ID and condition tags so nothing breaks.
+
+Insert the new plant-based recipe below using the same data structure used for other recipes (ingredients array, steps array, prepTime, cookTime, totalTime, servings, tags, conditionTags, printable support, adjustable servings logic, etc.).
+
+Retain all tags and filters that the salmon recipe previously had (heart & cholesterol friendly, anti-inflammatory, etc.), but update any dietary flags as needed so it is clearly plant-based / vegetarian.
+
+Ensure the recipe appears correctly on:
+
+The Recipes page
+
+The Home page featured recipes (if applicable)
+
+The Heart & Cholesterol condition page
+
+Print view and adjustable serving size functionality
+
+New Recipe Content:
+
+Servings: 4
+Prep Time: 15 minutes
+Cook Time: 25 minutes
+Total Time: 40 minutes
+
+Ingredients:
+
+2 (14 oz) blocks extra-firm tofu, pressed and cubed
+
+2 cups Brussels sprouts, halved
+
+2 medium sweet potatoes, peeled and cubed
+
+3 Tbsp olive oil, divided
+
+2 Tbsp Dijon mustard
+
+2 Tbsp lemon juice
+
+1 tsp garlic powder
+
+½ tsp black pepper
+
+Optional: ½ tsp smoked paprika
+
+Instructions:
+
+Preheat oven to 400°F.
+
+Toss Brussels sprouts and sweet potatoes with 2 Tbsp olive oil, garlic powder, pepper, and paprika. Spread on a baking sheet and roast for 20–25 minutes, stirring halfway.
+
+In a bowl, whisk remaining olive oil, Dijon mustard, and lemon juice. Toss tofu cubes gently in the mixture.
+
+Add tofu to the baking sheet during the last 15 minutes of roasting.
+
+Roast until vegetables are tender and tofu is lightly browned. Serve warm.
+
+Benefits text:
+“This plant-based meal provides fiber, healthy fats, and plant protein that support heart health and may help reduce inflammation.”
+
+Confirm that the old salmon recipe no longer appears anywhere in the app and that this tofu recipe fully replaces it without breaking filters or navigation.

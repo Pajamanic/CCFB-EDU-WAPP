@@ -394,53 +394,53 @@ export const recipesData: RecipeData[] = [
   },
 
   /* -------------------------------------------------------------------------
-     BAKED DIJON SALMON WITH LEMON & STEAMED VEGETABLES
-     A simple baked salmon dish with lemon and steamed vegetables
+     LEMON DIJON TOFU WITH ROASTED BRUSSELS SPROUTS & SWEET POTATOES
+     A plant-based dish with roasted vegetables and protein-rich tofu
      [CCFB DIETITIAN REVIEW] - Medically tailored for heart & cholesterol health
      ------------------------------------------------------------------------- */
   {
-    id: "heart-baked-dijon-salmon",
-    title: "Baked Dijon Salmon with Lemon & Steamed Vegetables",
-    shortDescription: "A simple baked salmon dish with lemon and steamed vegetables that supports heart, cholesterol, and inflammation goals.",
-    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
-    prepTime: "10 minutes",
-    cookTime: "15 minutes",
-    totalTime: "25 minutes",
+    id: "heart-lemon-dijon-tofu",
+    title: "Lemon Dijon Tofu with Roasted Brussels Sprouts & Sweet Potatoes",
+    shortDescription: "A plant-based meal with protein-rich tofu and roasted vegetables that supports heart health and may help reduce inflammation.",
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
+    prepTime: "15 minutes",
+    cookTime: "25 minutes",
+    totalTime: "40 minutes",
     servings: 4,
     baseServings: 4,
     mealType: "dinner",
-    budgetLevel: "moderate",
-    timeCategory: "quick",
-    dietaryTags: ["gluten-free", "dairy-free"],
-    tags: ["salmon", "fish", "omega-3", "heart-healthy", "sheet-pan"],
+    budgetLevel: "budget-friendly",
+    timeCategory: "medium",
+    dietaryTags: ["vegetarian", "vegan", "gluten-free", "dairy-free"],
+    tags: ["tofu", "plant-based", "heart-healthy", "sheet-pan", "high-fiber"],
     conditions: ["heart-cholesterol", "high-blood-pressure", "inflammation-joint-pain"],
     ingredients: [
-      { name: "salmon fillets", amount: 1.5, unit: "lb" },
-      { name: "olive oil", amount: 1, unit: "tbsp" },
-      { name: "Dijon mustard", amount: 2, unit: "tsp" },
-      { name: "lemon juice", amount: 2, unit: "tsp" },
+      { name: "extra-firm tofu, pressed and cubed", amount: 28, unit: "oz", notes: "two 14 oz blocks" },
+      { name: "Brussels sprouts, halved", amount: 2, unit: "cups" },
+      { name: "medium sweet potatoes, peeled and cubed", amount: 2, unit: "each" },
+      { name: "olive oil, divided", amount: 3, unit: "tbsp" },
+      { name: "Dijon mustard", amount: 2, unit: "tbsp" },
+      { name: "lemon juice", amount: 2, unit: "tbsp" },
+      { name: "garlic powder", amount: 1, unit: "tsp" },
       { name: "black pepper", amount: 0.5, unit: "tsp" },
-      { name: "salt", amount: 0.25, unit: "tsp", notes: "optional" },
-      { name: "broccoli florets", amount: 2, unit: "cups" },
-      { name: "medium zucchini, sliced", amount: 1, unit: "each" },
-      { name: "baby carrots or sliced carrots", amount: 1, unit: "cup" }
+      { name: "smoked paprika", amount: 0.5, unit: "tsp", notes: "optional" }
     ],
     steps: [
-      "Preheat the oven to 375°F (190°C) and line a baking sheet with parchment paper.",
-      "In a small bowl, mix olive oil, Dijon mustard, lemon juice, black pepper, and optional salt.",
-      "Place salmon on the sheet pan and brush the mixture evenly over the fillets.",
-      "Bake for 12 to 16 minutes, or until salmon flakes easily with a fork and reaches an internal temperature of about 145°F.",
-      "Meanwhile, steam broccoli, zucchini, and carrots until tender, about 6 to 10 minutes.",
-      "Serve salmon with steamed vegetables and lemon wedges if desired."
+      "Preheat the oven to 400°F (200°C) and line a baking sheet with parchment paper.",
+      "Toss Brussels sprouts and sweet potatoes with 2 tablespoons olive oil, garlic powder, black pepper, and optional smoked paprika. Spread evenly on the baking sheet.",
+      "Roast vegetables for 20 to 25 minutes, stirring halfway through, until tender and lightly browned.",
+      "In a bowl, whisk remaining 1 tablespoon olive oil, Dijon mustard, and lemon juice. Gently toss tofu cubes in the mixture to coat.",
+      "Add the coated tofu to the baking sheet during the last 15 minutes of roasting.",
+      "Continue roasting until vegetables are tender and tofu is lightly browned. Serve warm."
     ],
-    equipment: ["Sheet pan", "Parchment paper", "Small bowl", "Steamer or pot with lid", "Cutting board", "Knife"],
+    equipment: ["Sheet pan", "Parchment paper", "Large bowl", "Small bowl", "Cutting board", "Knife"],
     antiInflammatoryBenefits: [
-      "Salmon provides omega-3 fats that support cholesterol and inflammation balance",
-      "Vegetables add fiber and minerals that support blood pressure and arterial health",
+      "This plant-based meal provides fiber, healthy fats, and plant protein that support heart health",
+      "Brussels sprouts and sweet potatoes offer antioxidants and fiber that may help reduce inflammation",
       "Uses olive oil instead of butter or creamy sauces",
-      "[CCFB DIETITIAN REVIEW] Omega-3 fatty acids from fish help reduce triglycerides and inflammation"
+      "[CCFB DIETITIAN REVIEW] Plant-based proteins and fiber-rich vegetables support cardiovascular health"
     ],
-    tips: "Look for wild-caught salmon when budget allows, or use canned salmon for a budget option."
+    tips: "Press tofu for at least 15 minutes before cooking for best texture. You can use a tofu press or place between paper towels with a heavy object on top."
   },
 
   /* -------------------------------------------------------------------------

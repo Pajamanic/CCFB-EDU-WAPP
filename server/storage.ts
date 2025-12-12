@@ -18,6 +18,7 @@ export interface IStorage {
   getRecipeById(id: string): Promise<Recipe | undefined>;
   createRecipe(recipe: InsertRecipe): Promise<Recipe>;
   createRecipeWithId(recipe: InsertRecipe & { id: string }): Promise<Recipe>;
+  clearRecipes(): Promise<void>;
   
   // Resources
   getResources(filters?: ResourceFilters): Promise<Resource[]>;
@@ -188,6 +189,10 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return newRecipe;
+  }
+
+  async clearRecipes(): Promise<void> {
+    await db.delete(recipes);
   }
 
   // Resources
